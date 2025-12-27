@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teste Blog API</title>
+</head>
+<body>
+    <h1>Teste do Sistema de Blog</h1>
+    
+    <div>
+        <h2>Curtidas: <span id="likes">0</span></h2>
+        <button onclick="curtir()">❤️ Curtir</button>
+    </div>
+    
+    <div>
+        <h2>Comentários</h2>
+        <form onsubmit="comentar(event)">
+            <input type="text" id="nome" placeholder="Nome" required><br><br>
+            <input type="email" id="email" placeholder="Email" required><br><br>
+            <textarea id="comentario" placeholder="Comentário" required></textarea><br><br>
+            <button type="submit">Comentar</button>
+        </form>
+        <div id="comentarios"></div>
+    </div>
+
+    <script>
+        function carregarDados() {
+            const formData = new FormData();
+            formData.append('action', 'get_data');
+            
+            fetch('blog_api.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Dados recebidos:', data);
+                document.getElementById('likes').textContent = data.likes || 0;
+                
+                const comentariosDiv = document.getElementById('comentarios');
+                comentariosDiv.innerHTML = '';
+                if (data.comments) {
+                    data.comments.forEach(comment => {
+                        comentariosDiv.innerHTML += `
+                            <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">
+                                <strong>${comment.nome}</strong> - ${comment.data_formatada}<br>
+                                ${comment.comentario}
+                            </div>
+                        `;
+                    });
+                }
+            })
+            .catch(error => {
+                console.error('Erro:', error);
+                alert('Erro ao carregar dados');
+            });
+        }
+        
+        function curtir() {
+            const formData = new FormData();
+            formData.append('action', 'add_like');
+            
+            fetch('blog_api.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Curtida:', data);
+                if (data.success) {
+                    document.getElementById('likes').textContent = data.likes;
+                }
+            })
+            .catch(error => {
+                console.error('Erro:', error);
+                alert('Erro ao curtir');
+            });
+        }
+        
+        function comentar(event) {
+            event.preventDefault();
+            
+            const formData = new FormData();
+            formData.append('action', 'add_comment');
+            formData.append('nome', document.getElementById('nome').value);
+            formData.append('email', document.getElementById('email').value);
+            formData.append('comentario', document.getElementById('comentario').value);
+            
+            fetch('blog_api.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Comentário:', data);
+                if (data.success) {
+                    document.getElementById('nome').value = '';
+                    document.getElementById('email').value = '';
+                    document.getElementById('comentario').value = '';
+                    carregarDados();
+                } else {
+                    alert(data.message || 'Erro ao comentar');
+                }
+            })
+            .catch(error => {
+                console.error('Erro:', error);
+                alert('Erro ao comentar');
+            });
+        }
+        
+        // Carrega dados ao inicializar
+        carregarDados();
+    </script>
+</body>
+</html>

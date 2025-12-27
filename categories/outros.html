@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Outros • Blog</title>
+  <meta name="description" content="Conteúdos diversos sobre produtividade, carreira e reflexões práticas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../blog.css" />
+  <style>
+    .nav-back {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 6px;
+      font-family: inherit;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.05);
+      color: #9796a0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+      z-index: 1000;
+    }
+    .nav-back:hover {
+      background: #e91e63;
+      color: white;
+      border-color: #e91e63;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+    }
+    .nav-back:active {
+      transform: translateY(0);
+      transition: transform 0.1s ease;
+    }
+    .nav-back::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .nav-back:hover::before {
+      opacity: 0.3;
+    }
+  </style>
+</head>
+<body>
+  <a href="../index.html" class="nav-back">← Voltar</a>
+
+  <header class="blog-header" role="banner">
+    <div class="container blog-header__inner">
+      <a class="blog-logo" href="../index.html" aria-label="Voltar para a Home">
+        <span class="logo-mark" aria-hidden="true">MR</span>
+        <span class="logo-text">Marcos Roberto</span>
+      </a>
+      <button id="blogMenuBtn" class="blog-menu-btn" aria-expanded="false" aria-controls="blogNav" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="blogNav" class="blog-nav" role="navigation">
+        <ul>
+          <li><a href="../index.html">Início</a></li>
+          <li><a href="../blog.html?cat=noticias" data-category="noticias">Notícias</a></li>
+          <li><a href="reviews.html" data-category="reviews">Reviews</a></li>
+          <li><a href="livros.html" data-category="livros">Livros</a></li>
+          <li><a href="outros.html" data-category="outros">Outros</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-main" role="main">
+    <header class="article-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="breadcrumb">
+          <a href="../blog.html">Blog</a>
+          <span aria-hidden="true">/</span>
+          <span>Outros</span>
+        </nav>
+        <h1 class="article-title">Produtividade e Carreira</h1>
+        <div class="article-meta">
+          <time datetime="2025-09-16">Dicas práticas</time>
+          <span class="dot" aria-hidden="true">•</span>
+          <span>Para o dia a dia</span>
+        </div>
+        <figure class="article-cover">
+          <img src="https://images.unsplash.com/photo-1516542076529-1ea3854896e1?q=80&w=1600&auto=format&fit=crop" alt="Mesa de trabalho minimalista" />
+        </figure>
+      </div>
+    </header>
+
+    <div class="container article-body">
+      <article class="prose" role="article">
+        <p>Um espaço para ideias curtas e diretas sobre como trabalhar melhor, comunicar decisões e manter ritmo sustentável.</p>
+        <h2>Princípios</h2>
+        <ul>
+          <li>Faça menos, porém melhor.</li>
+          <li>Clareza antes da velocidade.</li>
+          <li>Rotinas simples, consistentes.</li>
+        </ul>
+        <p>O objetivo é reduzir atrito no cotidiano e abrir espaço para foco onde importa.</p>
+      </article>
+
+      <section class="article-actions" aria-label="Ações do conteúdo">
+        <button id="likeBtn" class="like-btn" type="button" aria-pressed="false" data-post-id="outros-produtividade">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L4.22 13 12 20.78l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span>Curtir</span>
+          <span id="likeCount" aria-live="polite">0</span>
+        </button>
+      </section>
+
+      <section class="comments" aria-labelledby="commentsTitle">
+        <h2 id="commentsTitle">Comentários</h2>
+        <form id="commentForm" class="comment-form" novalidate>
+          <div class="row">
+            <input type="text" id="cName" name="name" placeholder="Seu nome" required />
+            <input type="email" id="cEmail" name="email" placeholder="Seu e-mail (opcional)" />
+          </div>
+          <textarea id="cText" name="text" placeholder="Escreva seu comentário" required></textarea>
+          <div class="error" id="commentError" role="alert" aria-live="polite"></div>
+          <button type="submit" class="btn btn--primary">Publicar comentário</button>
+        </form>
+        <ol id="commentList" class="comment-list"></ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="blog-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="#">Política de Privacidade</a>
+        <a href="#">Termos de Uso</a>
+        <a href="../index.html#contato">Contato</a>
+      </div>
+      <div class="footer-copy">© <span id="ano"></span> Marcos Roberto. Todos os direitos reservados.</div>
+    </div>
+  </footer>
+
+  <script src="../js/blog.js"></script>
+</body>
+</html>

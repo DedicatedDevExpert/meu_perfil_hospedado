@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animação de Digitação</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #222328;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .hero-subtitle {
+            font-size: 2rem;
+            color: #c8c8d2;
+            font-weight: 400;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            min-height: 3rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .hero-subtitle .prefix {
+            color: #ffffff;
+            margin-right: 10px;
+        }
+
+        .hero-subtitle .text-wrapper {
+            position: relative;
+            height: 1.2em;
+            overflow: hidden;
+            vertical-align: bottom;
+        }
+
+        .hero-subtitle .text {
+            color: #ff2f6d;
+            white-space: nowrap;
+            position: absolute;
+            top: 0;
+            left: 0;
+            font-weight: 500;
+        }
+
+        .hero-subtitle .bar {
+            position: absolute;
+            right: -2px;
+            top: -2px;
+            width: 3px;
+            height: 1.4em;
+            background: #ff2f6d;
+            animation: blink 1.2s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-subtitle">
+        <span class="prefix">Eu sou</span>
+        <div class="text-wrapper">
+            <span class="text" id="typing-text"></span>
+            <span class="bar"></span>
+        </div>
+    </div>
+
+    <script>
+        // Function to animate typing text
+        document.addEventListener("DOMContentLoaded", () => {
+            const textEl = document.getElementById("typing-text");
+
+            if (textEl) {
+                const texts = [
+                    "Analista de Dados",
+                    "Cientista de Dados",
+                    "Desenvolvedor"
+                ];
+
+                let textIndex = 0;
+                let charIndex = texts[textIndex].length;
+                let deleting = true;
+
+                function animate() {
+                    const current = texts[textIndex];
+
+                    if (deleting) {
+                        charIndex--;
+                        textEl.textContent = current.substring(0, charIndex);
+
+                        if (charIndex === 0) {
+                            deleting = false;
+                            textIndex = (textIndex + 1) % texts.length;
+                        }
+                    } else {
+                        charIndex++;
+                        textEl.textContent = texts[textIndex].substring(0, charIndex);
+
+                        if (charIndex === texts[textIndex].length) {
+                            deleting = true;
+                        }
+                    }
+
+                    // Velocidade controlada (mais lenta e elegante)
+                    setTimeout(animate, deleting ? 130 : 180);
+                }
+
+                animate();
+            }
+        });
+    </script>
+</body>
+</html>

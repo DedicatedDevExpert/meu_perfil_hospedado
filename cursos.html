@@ -1,0 +1,302 @@
+<!-- @format -->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meus Cursos - Portfólio</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .cursos-page {
+        padding: 40px 0;
+        background: var(--color-primary);
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .page-header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .page-header h1 {
+        color: var(--color-white);
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+      }
+
+      .cursos-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 20px 0;
+      }
+
+      .curso-card {
+        background: var(--color-depth);
+        border-radius: 12px;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        display: flex;
+      }
+
+      .curso-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .curso-imagem {
+        width: 200px;
+        min-height: 150px;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+
+      .curso-imagem img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .curso-card:hover .curso-imagem img {
+        transform: scale(1.05);
+      }
+
+      .curso-conteudo {
+        padding: 20px;
+        flex-grow: 1;
+      }
+
+      .curso-conteudo h3 {
+        color: var(--color-white);
+        margin: 0 0 10px 0;
+        font-size: 1.25rem;
+      }
+
+      .curso-conteudo .instituicao {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--color-accent);
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        margin-bottom: 10px;
+      }
+
+      .curso-conteudo .duracao {
+        display: block;
+        color: var(--color-gray-light);
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+      }
+
+      .curso-conteudo p {
+        color: var(--color-gray-light);
+        margin: 0 0 15px 0;
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+
+      .certificado-link {
+        display: inline-flex;
+        align-items: center;
+        color: var(--color-accent);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: color 0.3s ease;
+      }
+
+      .certificado-link:hover {
+        color: #d81b60;
+        text-decoration: underline;
+      }
+
+      .certificado-link svg {
+        margin-right: 5px;
+      }
+
+      .back-button {
+        display: inline-block;
+        margin-bottom: 30px;
+        color: var(--color-accent);
+        text-decoration: none;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .back-button:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 768px) {
+        .curso-card {
+          flex-direction: column;
+        }
+
+        .curso-imagem {
+          width: 100%;
+          height: 200px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cursos-page">
+      <div class="container">
+        <a href="index.html#projetos" class="back-button">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Voltar para o portfólio
+        </a>
+
+        <header class="page-header">
+          <h1>Meus Cursos</h1>
+          <p>Conhecimento em constante evolução</p>
+        </header>
+
+        <div class="cursos-grid">
+          <!-- Curso 1 -->
+          <div class="curso-card">
+            <div class="curso-imagem">
+              <img
+                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+                alt="Desenvolvimento Web"
+              />
+            </div>
+            <div class="curso-conteudo">
+              <span class="instituicao">Udemy</span>
+              <h3>Desenvolvimento Web Completo</h3>
+              <span class="duracao">120 horas</span>
+              <p>
+                Curso abrangente cobrindo HTML5, CSS3, JavaScript, Node.js,
+                React e bancos de dados relacionais e não relacionais.
+              </p>
+              <a href="#" class="certificado-link">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                  ></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                Ver Certificado
+              </a>
+            </div>
+          </div>
+
+          <!-- Curso 2 -->
+          <div class="curso-card">
+            <div class="curso-imagem">
+              <img
+                src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+                alt="Ciência de Dados"
+              />
+            </div>
+            <div class="curso-conteudo">
+              <span class="instituicao">Data Science Academy</span>
+              <h3>Formação Cientista de Dados</h3>
+              <span class="duracao">360 horas</span>
+              <p>
+                Curso completo de ciência de dados, incluindo Python, Pandas,
+                Machine Learning, Deep Learning e Visualização de Dados.
+              </p>
+              <a href="#" class="certificado-link">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                  ></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                Ver Certificado
+              </a>
+            </div>
+          </div>
+
+          <!-- Curso 3 -->
+          <div class="curso-card">
+            <div class="curso-imagem">
+              <img
+                src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+                alt="Inteligência Artificial"
+              />
+            </div>
+            <div class="curso-conteudo">
+              <span class="instituicao">DeepLearning.AI</span>
+              <h3>Deep Learning Specialization</h3>
+              <span class="duracao">150 horas</span>
+              <p>
+                Especialização em Deep Learning cobrindo redes neurais, redes
+                convolucionais, RNNs, LSTM, Transformers e muito mais.
+              </p>
+              <a href="#" class="certificado-link">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                  ></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                Ver Certificado
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

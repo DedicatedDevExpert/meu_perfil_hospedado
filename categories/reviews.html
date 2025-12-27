@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reviews • Blog</title>
+  <meta name="description" content="Reviews claros e práticos de ferramentas e serviços usados no dia a dia de desenvolvimento." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../blog.css" />
+</head>
+<body>
+  <header class="blog-header" role="banner">
+    <div class="container blog-header__inner">
+      <a class="blog-logo" href="../index.html" aria-label="Voltar para a Home">
+        <span class="logo-mark" aria-hidden="true">MR</span>
+        <span class="logo-text">Marcos Roberto</span>
+      </a>
+      <button id="blogMenuBtn" class="blog-menu-btn" aria-expanded="false" aria-controls="blogNav" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="blogNav" class="blog-nav" role="navigation">
+        <ul>
+          <li><a href="../index.html">Início</a></li>
+          <li><a href="../blog.html?cat=noticias" data-category="noticias">Notícias</a></li>
+          <li><a href="reviews.html" data-category="reviews">Reviews</a></li>
+          <li><a href="livros.html" data-category="livros">Livros</a></li>
+          <li><a href="outros.html" data-category="outros">Outros</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-main" role="main">
+    <header class="article-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="breadcrumb">
+          <a href="../blog.html">Blog</a>
+          <span aria-hidden="true">/</span>
+          <span>Reviews</span>
+        </nav>
+        <h1 class="article-title">Reviews de Ferramentas</h1>
+        <div class="article-meta">
+          <time datetime="2025-09-16">Atualizado periodicamente</time>
+          <span class="dot" aria-hidden="true">•</span>
+          <span>Experiência em produção</span>
+        </div>
+        <figure class="article-cover">
+          <img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1600&auto=format&fit=crop" alt="Ferramentas e dashboard em tela" style="width:840px; height:600px; object-fit:cover; display:block; margin: 0 auto;" />
+        </figure>
+      </div>
+    </header>
+
+    <div class="container article-body">
+      <article class="prose" role="article">
+        <p>Aqui você encontra análises sinceras e objetivas após uso real em projetos. O objetivo é economizar seu tempo e evitar armadilhas comuns.</p>
+        <h2>Como avaliamos</h2>
+        <ul>
+          <li>Facilidade de adoção e curva de aprendizado.</li>
+          <li>Qualidade da documentação e comunidade.</li>
+          <li>Desempenho, confiabilidade e custo total.</li>
+        </ul>
+        <p>Cada review indica cenários ideais de uso e limitações conhecidas, sugerindo alternativas quando necessário.</p>
+      </article>
+
+      <!-- Conteúdo solicitado: IA Multimodal -->
+      <article class="prose" role="article">
+        <h2>🔍 Inteligência Artificial Multimodal: A Nova Fronteira da Interação Humana</h2>
+        <p>A inteligência artificial está evoluindo rapidamente, e uma das inovações mais promissoras é a IA multimodal — uma tecnologia capaz de processar texto, imagem, áudio e vídeo simultaneamente. Isso permite que máquinas compreendam o mundo de forma mais parecida com os humanos, cruzando diferentes tipos de informação para gerar respostas mais precisas e contextuais.</p>
+        <p>Imagine um assistente virtual que não apenas entende o que você escreve, mas também interpreta o tom da sua voz e analisa uma imagem que você envia. Essa é a essência da IA multimodal: conectar sentidos digitais para criar experiências mais naturais.</p>
+
+        <h3>🧠 Como ela funciona?</h3>
+        <p>A IA multimodal utiliza redes neurais avançadas que combinam diferentes modelos de aprendizado:</p>
+        <ul>
+          <li>Modelos de linguagem para interpretar texto</li>
+          <li>Modelos visuais para entender imagens</li>
+          <li>Modelos acústicos para captar nuances de voz e som</li>
+        </ul>
+        <p>Esses sistemas trabalham juntos, em tempo real, para oferecer respostas mais completas. Por exemplo, em diagnósticos médicos, a IA pode analisar uma imagem de raio-X, cruzar com o histórico textual do paciente e até interpretar o tom de voz durante uma consulta.</p>
+
+        <h3>🚀 Aplicações práticas</h3>
+        <ul>
+          <li>Educação: Plataformas que adaptam o conteúdo com base na fala, escrita e expressões visuais do aluno</li>
+          <li>Saúde: Diagnósticos mais precisos com base em múltiplos dados</li>
+          <li>Segurança: Sistemas que identificam ameaças analisando vídeo, áudio e texto simultaneamente</li>
+          <li>Atendimento ao cliente: Chatbots que entendem emoções e contexto visual</li>
+        </ul>
+
+        <h3>🔮 O futuro da IA multimodal</h3>
+        <p>Essa tecnologia está apenas começando. À medida que os modelos se tornam mais eficientes e acessíveis, veremos uma revolução na forma como interagimos com máquinas. A IA multimodal não é apenas uma evolução técnica — é um salto na capacidade de compreensão digital.</p>
+      </article>
+
+      <section class="article-actions" aria-label="Ações do conteúdo">
+        <button id="likeBtn" class="like-btn" type="button" aria-pressed="false" data-post-id="reviews-ferramentas">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L4.22 13 12 20.78l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span>Curtir</span>
+          <span id="likeCount" aria-live="polite">0</span>
+        </button>
+      </section>
+
+      <section class="comments" aria-labelledby="commentsTitle">
+        <h2 id="commentsTitle">Comentários</h2>
+        <form id="commentForm" class="comment-form" novalidate>
+          <div class="row">
+            <input type="text" id="cName" name="name" placeholder="Seu nome" required />
+            <input type="email" id="cEmail" name="email" placeholder="Seu e-mail (opcional)" />
+          </div>
+          <textarea id="cText" name="text" placeholder="Escreva seu comentário" required></textarea>
+          <div class="error" id="commentError" role="alert" aria-live="polite"></div>
+          <button type="submit" class="btn btn--primary">Publicar comentário</button>
+        </form>
+        <ol id="commentList" class="comment-list"></ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="blog-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="#">Política de Privacidade</a>
+        <a href="#">Termos de Uso</a>
+        <a href="../index.html#contato">Contato</a>
+      </div>
+      <div class="footer-copy">© <span id="ano"></span> Marcos Roberto. Todos os direitos reservados.</div>
+    </div>
+  </footer>
+
+  <script src="../js/blog.js"></script>
+</body>
+</html>

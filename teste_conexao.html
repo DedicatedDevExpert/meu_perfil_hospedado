@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teste PHP</title>
+</head>
+<body>
+    <h1>Teste de Conexão PHP</h1>
+    <button onclick="testarPHP()">Testar PHP</button>
+    <div id="resultado"></div>
+
+    <script>
+    function testarPHP() {
+        const formData = new FormData();
+        formData.append('teste', 'dados do javascript');
+        
+        fetch('teste_php.php', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById('resultado').innerHTML = '<pre>' + data + '</pre>';
+        })
+        .catch(error => {
+            document.getElementById('resultado').innerHTML = 'ERRO: ' + error.message;
+        });
+    }
+    </script>
+</body>
+</html>

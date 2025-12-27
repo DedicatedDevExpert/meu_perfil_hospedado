@@ -1,0 +1,6 @@
+{
+  "powerquery.client.additionalSymbolsDirectories": [
+    "c:/xampp/htdocs/blog/.vscode/excel-pq-symbols",
+    "c:/xampp/htdocs/blogs/.vscode/excel-pq-symbols"
+  ]
+}

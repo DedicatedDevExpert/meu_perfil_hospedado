@@ -1,0 +1,886 @@
+<!-- @format -->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog • Marcos Roberto</title>
+    <meta
+      name="description"
+      content="Blog com notícias, reviews, livros e outros conteúdos"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Reaproveita tokens/variáveis globais e estilos base -->
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Estilos específicos do blog -->
+    <link rel="stylesheet" href="blog.css" />
+  </head>
+  <body>
+    <!-- Cabeçalho fixo -->
+    <header class="blog-header" role="banner">
+      <div class="container blog-header__inner">
+        <a class="blog-logo" href="index.html" aria-label="Voltar para a Home">
+          <span class="logo-mark" aria-hidden="true">MR</span>
+          <span class="logo-text">Marcos Roberto</span>
+        </a>
+
+        <button
+          id="blogMenuBtn"
+          class="blog-menu-btn"
+          aria-expanded="false"
+          aria-controls="blogNav"
+          aria-label="Abrir menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav id="blogNav" class="blog-nav" role="navigation">
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li>
+              <a href="blog.html?cat=noticias" data-category="noticias"
+                >Notícias</a
+              >
+            </li>
+            <li>
+              <a href="categories/reviews.html">Reviews</a>
+            </li>
+            <li>
+              <a href="categories/livros.html">Livros</a>
+            </li>
+            <li>
+              <a href="categories/outros.html">Outros</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo" class="blog-main" role="main">
+      <div class="container blog-grid">
+        <!-- Conteúdo principal -->
+        <section class="posts" aria-labelledby="titulo-posts">
+          <h1 id="titulo-posts" class="sr-only">Últimos posts</h1>
+          <div
+            id="postsEmptyState"
+            class="posts-empty"
+            role="status"
+            aria-live="polite"
+            hidden
+          >
+            Nenhum conteúdo nesta categoria por enquanto.
+          </div>
+
+          <!-- Card 1 (Manter) -->
+          <article class="post-card" data-category="noticias">
+            <a
+              class="post-thumb"
+              href="https://www.infomoney.com.br/economia/ia-pode-elevar-valor-do-comercio-global-em-quase-40-ate-2040-diz-omc/"
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              aria-label="Abrir notícia: IA pode elevar valor do comércio global em quase 40% até 2040, diz OMC"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1200&auto=format&fit=crop"
+                alt="Imagem da notícia"
+                loading="lazy"
+              />
+            </a>
+            <div class="post-content">
+              <header class="post-header">
+                <h2 class="post-title">
+                  IA pode elevar valor do comércio global em quase 40% até 2040,
+                  diz OMC
+                </h2>
+              </header>
+              <p class="post-excerpt">
+                Fonte:
+                <a
+                  href="https://www.infomoney.com.br/economia/ia-pode-elevar-valor-do-comercio-global-em-quase-40-ate-2040-diz-omc/"
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  >InfoMoney / Reuters</a
+                >
+              </p>
+              <a
+                class="post-readmore btn btn--primary"
+                href="https://www.infomoney.com.br/economia/ia-pode-elevar-valor-do-comercio-global-em-quase-40-ate-2040-diz-omc/"
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                >Leia mais</a
+              >
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="post-card" data-category="noticias">
+            <a
+              class="post-thumb"
+              href="https://olhardigital.com.br/2025/09/16/pro/o-plano-da-microsoft-para-liderar-a-era-das-ias-vai-alem-da-tecnologia/"
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              aria-label="Abrir notícia: O plano da Microsoft para liderar a era das IAs vai além da tecnologia"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1526498460520-4c246339dccb?q=80&w=1200&auto=format&fit=crop"
+                alt="Prédio corporativo moderno representando Microsoft"
+                loading="lazy"
+              />
+            </a>
+            <div class="post-content">
+              <header class="post-header">
+                <h2 class="post-title">
+                  O plano da Microsoft para liderar a era das IAs vai além da
+                  tecnologia
+                </h2>
+              </header>
+              <p class="post-excerpt">
+                Análise sobre a estratégia de ecossistema, parcerias e
+                regulação.
+              </p>
+              <p class="post-excerpt">
+                Fonte:
+                <a
+                  href="https://olhardigital.com.br/2025/09/16/pro/o-plano-da-microsoft-para-liderar-a-era-das-ias-vai-alem-da-tecnologia/"
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  >Olhar Digital</a
+                >
+              </p>
+              <a
+                class="post-readmore btn btn--primary"
+                href="https://olhardigital.com.br/2025/09/16/pro/o-plano-da-microsoft-para-liderar-a-era-das-ias-vai-alem-da-tecnologia/"
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                >Leia mais</a
+              >
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="post-card" data-category="noticias">
+            <a
+              class="post-thumb"
+              href="https://olhardigital.com.br/2025/09/16/pro/brasil-pode-se-tornar-um-polo-global-de-data-centers-mas-ha-desafios/"
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              aria-label="Abrir notícia: Brasil pode se tornar um polo global de data centers, mas há desafios"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1200&auto=format&fit=crop"
+                alt="Corredor de data center com servidores"
+                loading="lazy"
+              />
+            </a>
+            <div class="post-content">
+              <header class="post-header">
+                <h2 class="post-title">
+                  Brasil pode se tornar um polo global de data centers, mas há
+                  desafios
+                </h2>
+              </header>
+              <p class="post-excerpt">
+                Energia, regulação, conectividade e qualificação são
+                pontos-chave.
+              </p>
+              <p class="post-excerpt">
+                Fonte:
+                <a
+                  href="https://olhardigital.com.br/2025/09/16/pro/brasil-pode-se-tornar-um-polo-global-de-data-centers-mas-ha-desafios/"
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  >Olhar Digital</a
+                >
+              </p>
+              <a
+                class="post-readmore btn btn--primary"
+                href="https://olhardigital.com.br/2025/09/16/pro/brasil-pode-se-tornar-um-polo-global-de-data-centers-mas-ha-desafios/"
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                >Leia mais</a
+              >
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="post-card" data-category="noticias">
+            <a
+              class="post-thumb"
+              href="https://olhardigital.com.br/2025/09/16/pro/solucao-para-alucinacoes-da-ia-poderia-matar-chatgpt-entenda/"
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              aria-label="Abrir notícia: Solução para alucinações da IA poderia ‘matar’ ChatGPT; entenda"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1526378722484-bd91ca387e72?q=80&w=1200&auto=format&fit=crop"
+                alt="Ilustração de IA e cérebro digital"
+                loading="lazy"
+              />
+            </a>
+            <div class="post-content">
+              <header class="post-header">
+                <h2 class="post-title">
+                  Solução para alucinações da IA poderia ‘matar’ ChatGPT;
+                  entenda
+                </h2>
+              </header>
+              <p class="post-excerpt">
+                Debate sobre segurança, verificação factual e experiência de
+                uso.
+              </p>
+              <p class="post-excerpt">
+                Fonte:
+                <a
+                  href="https://olhardigital.com.br/2025/09/16/pro/solucao-para-alucinacoes-da-ia-poderia-matar-chatgpt-entenda/"
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  >Olhar Digital</a
+                >
+              </p>
+              <a
+                class="post-readmore btn btn--primary"
+                href="https://olhardigital.com.br/2025/09/16/pro/solucao-para-alucinacoes-da-ia-poderia-matar-chatgpt-entenda/"
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                >Leia mais</a
+              >
+            </div>
+          </article>
+        </section>
+
+        <!-- Sidebar -->
+        <aside class="sidebar-blog" aria-labelledby="titulo-sidebar">
+          <h2 id="titulo-sidebar" class="sr-only">Barra lateral</h2>
+
+          <!-- Mais Vistos -->
+          <section class="widget widget-popular" aria-labelledby="mais-vistos">
+            <h3 id="mais-vistos" class="widget-title">Mais Vistos</h3>
+            <ol class="popular-list">
+              <li>
+                <a href="articles/novidades-front-end-2025.html"
+                  >Novidades do Front-end 2025</a
+                >
+                <span class="views">2.3k</span>
+              </li>
+              <li>
+                <a href="articles/review-ferramenta-x.html"
+                  >Ferramenta X para Devs</a
+                >
+                <span class="views">1.8k</span>
+              </li>
+              <li>
+                <a href="articles/livros-5-indispensaveis.html"
+                  >5 livros indispensáveis</a
+                >
+                <span class="views">1.6k</span>
+              </li>
+              <li>
+                <a href="articles/produtividade-sem-complicacao.html"
+                  >Produtividade sem complicação</a
+                >
+                <span class="views">1.4k</span>
+              </li>
+              <li>
+                <a href="articles/pensando-em-arquitetura.html"
+                  >Pensando em arquitetura</a
+                >
+                <span class="views">1.1k</span>
+              </li>
+            </ol>
+          </section>
+
+          <!-- Inscrição -->
+          <section
+            class="widget widget-subscribe"
+            aria-labelledby="inscreva-se"
+          >
+            <h3 id="inscreva-se" class="widget-title">Inscreva-se</h3>
+            <form id="subscribeForm" novalidate>
+              <div class="form-group">
+                <label for="nome">Nome</label>
+                <input
+                  type="text"
+                  id="nome"
+                  name="nome"
+                  placeholder="Seu nome"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="email">E-mail</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="seu@email.com"
+                  required
+                />
+              </div>
+              <button type="submit" class="btn btn--primary">
+                Inscrever-se
+              </button>
+              <p class="privacy">
+                Prometemos respeitar sua privacidade. Sem spam, cancelamento a
+                qualquer momento.
+              </p>
+              <p
+                id="formMessage"
+                class="form-message"
+                role="alert"
+                aria-live="polite"
+              ></p>
+            </form>
+          </section>
+
+          <!-- Links rápidos -->
+          <nav class="widget widget-links" aria-labelledby="links-rapidos">
+            <h3 id="links-rapidos" class="widget-title">Links rápidos</h3>
+            <ul class="quick-links">
+              <li>
+                <a href="categories/noticias.html" data-category="noticias"
+                  >Notícias</a
+                >
+              </li>
+              <li>
+                <a href="categories/reviews.html" data-category="reviews"
+                  >Reviews</a
+                >
+              </li>
+              <li>
+                <a href="categories/livros.html" data-category="livros"
+                  >Livros</a
+                >
+              </li>
+              <li>
+                <a href="categories/outros.html" data-category="outros"
+                  >Outros</a
+                >
+              </li>
+            </ul>
+          </nav>
+
+          <!-- Newsletter Signup -->
+          <section class="newsletter-card">
+            <div class="newsletter-header">
+              <div class="newsletter-icon">📬</div>
+              <h3>Receba nossas novidades</h3>
+              <p>Inscreva-se para receber conteúdos exclusivos</p>
+            </div>
+
+            <form id="newsletterForm" class="newsletter-form" method="post">
+              <input type="hidden" name="action" value="subscribe" />
+
+              <div class="form-group">
+                <input
+                  type="text"
+                  name="nome"
+                  placeholder="Seu nome"
+                  required
+                  aria-label="Seu nome"
+                />
+              </div>
+
+              <div class="form-group">
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="seu@email.com"
+                  required
+                  aria-label="Seu e-mail"
+                />
+              </div>
+
+              <div class="form-group">
+                <select name="interesse" class="interest-select" required>
+                  <option value="" disabled selected>
+                    Seu interesse principal
+                  </option>
+                  <option value="noticias" data-icon="📰">Notícias</option>
+                  <option value="tecnologia" data-icon="💻">Tecnologia</option>
+                  <option value="livros" data-icon="📚">Livros</option>
+                  <option value="tutoriais" data-icon="🎓">Tutoriais</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn-submit">
+                <span>Assinar</span>
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+
+              <p class="privacy-notice">
+                Ao se inscrever, você concorda com nossa
+                <a href="/politica-de-privacidade" target="_blank"
+                  >Política de Privacidade</a
+                >.
+              </p>
+            </form>
+
+            <style>
+              .newsletter-card {
+                background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+                border-radius: 12px;
+                padding: 2rem;
+                margin-bottom: 2rem;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+              }
+
+              .newsletter-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+              }
+
+              .newsletter-header {
+                text-align: center;
+                margin-bottom: 1.5rem;
+              }
+
+              .newsletter-icon {
+                font-size: 2.5rem;
+                margin-bottom: 1rem;
+                animation: float 3s ease-in-out infinite;
+              }
+
+              .newsletter-header h3 {
+                color: #fff;
+                font-size: 1.5rem;
+                margin: 0 0 0.5rem;
+                font-weight: 600;
+              }
+
+              .newsletter-header p {
+                color: rgba(255, 255, 255, 0.7);
+                margin: 0;
+                font-size: 0.95rem;
+              }
+
+              .newsletter-form {
+                display: flex;
+                flex-direction: column;
+                gap: 1.25rem;
+              }
+
+              .form-group {
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+              }
+
+              .form-group label {
+                color: rgba(255, 255, 255, 0.9);
+                font-size: 0.9rem;
+                font-weight: 500;
+              }
+
+              .form-group input,
+              .form-group select {
+                width: 100%;
+                padding: 0.8rem 1rem;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 8px;
+                background: rgba(0, 0, 0, 0.3);
+                color: #fff;
+                font-size: 1rem;
+                transition: all 0.3s ease;
+                cursor: pointer;
+              }
+
+              .form-group input:focus,
+              .form-group select:focus {
+                outline: none;
+                border-color: var(--color-accent);
+                box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.2);
+              }
+
+              .interest-select {
+                appearance: none;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.6)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+                background-repeat: no-repeat;
+                background-position: right 1rem center;
+                background-size: 1em;
+                padding-right: 2.5rem !important;
+                cursor: pointer;
+              }
+
+              .interest-select option {
+                background: #1a1a2e;
+                color: #fff;
+                padding: 10px;
+              }
+
+              .interest-select:focus {
+                border-color: var(--color-accent);
+                box-shadow: 0 0 0 2px rgba(233, 30, 99, 0.2);
+              }
+
+              .btn-submit {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.75rem;
+                width: 100%;
+                padding: 1rem 1.5rem;
+                background: var(--color-accent);
+                color: white;
+                border: none;
+                border-radius: 8px;
+                font-size: 1rem;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                margin-top: 0.5rem;
+              }
+
+              .btn-submit:hover {
+                background: #e01a67;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+              }
+
+              .btn-submit svg {
+                transition: transform 0.3s ease;
+              }
+
+              .btn-submit:hover svg {
+                transform: translateX(3px);
+              }
+
+              .privacy-notice {
+                margin: 1.5rem 0 0;
+                font-size: 0.8rem;
+                color: rgba(255, 255, 255, 0.5);
+                text-align: center;
+                line-height: 1.5;
+              }
+
+              .privacy-notice a {
+                color: var(--color-accent);
+                text-decoration: none;
+                font-weight: 500;
+                transition: opacity 0.2s;
+              }
+
+              .privacy-notice a:hover {
+                text-decoration: underline;
+                opacity: 0.9;
+              }
+
+              @keyframes float {
+                0%,
+                100% {
+                  transform: translateY(0);
+                }
+                50% {
+                  transform: translateY(-5px);
+                }
+              }
+
+              @media (max-width: 768px) {
+                .newsletter-card {
+                  padding: 1.5rem;
+                }
+
+                .newsletter-header h3 {
+                  font-size: 1.3rem;
+                }
+
+                .btn-submit {
+                  padding: 0.875rem 1.25rem;
+                }
+              }
+            </style>
+
+            <script>
+              document
+                .getElementById("newsletterForm")
+                .addEventListener("submit", function (e) {
+                  e.preventDefault();
+                  const formData = new FormData(this);
+                  console.log("Form submitted:", Object.fromEntries(formData));
+                  alert(
+                    "Obrigado por se inscrever! Em breve você receberá nossas novidades."
+                  );
+                  this.reset();
+                });
+            </script>
+          </section>
+
+          <style>
+            /* Newsletter Widget Styles */
+            .widget-newsletter {
+              background: linear-gradient(
+                135deg,
+                rgba(30, 30, 40, 0.8) 0%,
+                rgba(20, 20, 30, 0.9) 100%
+              );
+              border: 1px solid rgba(255, 255, 255, 0.1);
+              border-radius: 12px;
+              padding: 2rem;
+              margin-bottom: 2rem;
+              box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            }
+
+            .widget-newsletter h3 {
+              color: #fff;
+              font-size: 1.5rem;
+              margin: 0 0 1rem 0;
+              display: flex;
+              align-items: center;
+              gap: 0.75rem;
+            }
+
+            .widget-newsletter p {
+              color: rgba(255, 255, 255, 0.7);
+              font-size: 0.95rem;
+              line-height: 1.6;
+              margin-bottom: 1.5rem;
+            }
+
+            .newsletter-form .form-group {
+              margin-bottom: 1.25rem;
+            }
+
+            .newsletter-form input[type="text"],
+            .newsletter-form input[type="email"],
+            .newsletter-form select {
+              width: 100%;
+              padding: 0.875rem 1rem;
+              border: 1px solid rgba(255, 255, 255, 0.1);
+              border-radius: 8px;
+              background: rgba(255, 255, 255, 0.05);
+              color: #fff;
+              font-size: 0.95rem;
+              transition: all 0.3s ease;
+            }
+
+            .newsletter-form input:focus,
+            .newsletter-form select:focus {
+              outline: none;
+              border-color: var(--color-accent);
+              box-shadow: 0 0 0 2px rgba(233, 30, 99, 0.2);
+            }
+
+            .interest-select {
+              appearance: none;
+              background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.6)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+              background-repeat: no-repeat;
+              background-position: right 1rem center;
+              background-size: 1em;
+              padding-right: 2.5rem !important;
+            }
+
+            .checkbox-group {
+              display: flex;
+              align-items: flex-start;
+              gap: 0.75rem;
+              margin: 1.5rem 0;
+            }
+
+            .checkbox-group input[type="checkbox"] {
+              margin-top: 0.25rem;
+              flex-shrink: 0;
+            }
+
+            .checkbox-group label {
+              color: rgba(255, 255, 255, 0.7);
+              font-size: 0.85rem;
+              line-height: 1.5;
+            }
+
+            .checkbox-group a {
+              color: var(--color-accent);
+              text-decoration: none;
+              transition: opacity 0.2s;
+            }
+
+            .checkbox-group a:hover {
+              text-decoration: underline;
+              opacity: 0.9;
+            }
+
+            .subscribe-btn {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              gap: 0.75rem;
+              width: 100%;
+              padding: 1rem 1.5rem;
+              background: var(--color-accent);
+              color: white;
+              border: none;
+              border-radius: 8px;
+              font-size: 1rem;
+              font-weight: 600;
+              cursor: pointer;
+              transition: all 0.3s ease;
+            }
+
+            .subscribe-btn:hover {
+              background: #e01a67;
+              transform: translateY(-2px);
+              box-shadow: 0 4px 12px rgba(233, 30, 99, 0.3);
+            }
+
+            .subscribe-btn .btn-icon {
+              font-size: 1.2em;
+            }
+
+            .privacy-note {
+              font-size: 0.8rem;
+              color: rgba(255, 255, 255, 0.5) !important;
+              text-align: center;
+              margin: 1.5rem 0 0 0;
+            }
+
+            @media (max-width: 768px) {
+              .widget-newsletter {
+                padding: 1.5rem;
+              }
+
+              .widget-newsletter h3 {
+                font-size: 1.3rem;
+              }
+
+              .subscribe-btn {
+                padding: 0.875rem 1.25rem;
+              }
+            }
+
+            /* Animation for the envelope icon */
+            @keyframes float {
+              0%,
+              100% {
+                transform: translateY(0);
+              }
+              50% {
+                transform: translateY(-3px);
+              }
+            }
+
+            .subscribe-btn:hover .btn-icon {
+              animation: float 1.5s ease-in-out infinite;
+            }
+          </style>
+
+          <script>
+            // Form submission handling
+            document
+              .getElementById("newsletterForm")
+              .addEventListener("submit", function (e) {
+                e.preventDefault();
+
+                // Get form data
+                const formData = new FormData(this);
+
+                // Here you would typically send this to your server
+                console.log("Form submitted:", Object.fromEntries(formData));
+
+                // Show success message (in a real app, you'd do this after server response)
+                alert(
+                  "Obrigado por se inscrever! Por favor, verifique seu e-mail para confirmar sua inscrição."
+                );
+                this.reset();
+              });
+          </script>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="blog-footer" role="contentinfo">
+      <div class="container footer-inner">
+        <div class="footer-links">
+          <a href="#">Política de Privacidade</a>
+          <a href="#">Termos de Uso</a>
+          <a href="index.html#contato">Contato</a>
+        </div>
+        <div class="footer-copy">
+          © <span id="ano"></span> Marcos Roberto. Todos os direitos reservados.
+        </div>
+        <div class="footer-social">
+          <a
+            href="https://instagram.com"
+            target="_blank"
+            rel="noopener"
+            aria-label="Instagram"
+            class="social-icon"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2c2.717 0 3.056.01 4.122.06 1.065.05 1.79.217 2.428.465.66.254 1.216.598 1.772 1.153.509.5.922 1.096 1.153 1.772.247.637.415 1.363.465 2.428.047 1.066.06 1.405.06 4.122 0 2.717-.01 3.056-.06 4.122-.05 1.065-.218 1.79-.465 2.428a4.883 4.883 0 0 1-1.153 1.772c-.5.508-1.096.922-1.772 1.153-.637.247-1.363.415-2.428.465-1.066.047-1.405.06-4.122.06-2.717 0-3.056-.01-4.122-.06-1.065-.05-1.79-.218-2.428-.465a4.89 4.89 0 0 1-1.772-1.153 4.904 4.904 0 0 1-1.153-1.772c-.248-.637-.415-1.363-.465-2.428C2.013 15.056 2 14.717 2 12c0-2.717.01-3.056.06-4.122.05-1.066.217-1.79.465-2.428a4.88 4.88 0 0 1 1.153-1.772A4.897 4.897 0 0 1 5.45 2.525c.638-.248 1.362-.415 2.428-.465C8.944 2.013 9.283 2 12 2zm0 1.5c-2.67 0-2.986.01-4.04.059-.976.045-1.505.207-1.857.344-.466.182-.8.398-1.15.748-.35.35-.566.684-.748 1.15-.137.352-.3.88-.344 1.857-.048 1.055-.059 1.37-.059 4.04 0 2.67.01 2.986.059 4.04.045.977.207 1.505.344 1.858.182.466.399.8.748 1.15.35.35.684.566 1.15.748.352.137.88.3 1.857.344 1.054.048 1.37.059 4.04.059 2.67 0 2.986-.01 4.04-.059.977-.044 1.505-.207 1.858-.344.466-.182.8-.399 1.15-.748.35-.35.566-.684.748-1.15.137-.352.3-.88.344-1.857.048-1.055.059-1.37.059-4.04 0-2.67-.01-2.986-.059-4.04-.045-.977-.207-1.505-.344-1.858a3.11 3.11 0 0 0-.748-1.15 3.11 3.11 0 0 0-1.15-.748c-.353-.137-.88-.3-1.857-.344-1.054-.048-1.37-.059-4.04-.059zm0 2.5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm7.5-2a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"
+              />
+            </svg>
+          </a>
+          <a
+            href="https://linkedin.com"
+            target="_blank"
+            rel="noopener"
+            aria-label="LinkedIn"
+            class="social-icon"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+              />
+            </svg>
+          </a>
+          <a
+            href="https://github.com"
+            target="_blank"
+            rel="noopener"
+            aria-label="GitHub"
+            class="social-icon"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.6.113.82-.26.82-.577 0-.283-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.386-1.332-1.755-1.332-1.755-1.087-.744.084-.729.084-.729 1.205.085 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.776.417-1.305.76-1.605-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+              />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/blog.js"></script>
+    <script src="blog-subscribe.js"></script>
+    <!-- Desativado para usar apenas links definidos no HTML
+    <script src="js/news.js"></script>
+    -->
+  </body>
+</html>

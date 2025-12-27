@@ -1,0 +1,108 @@
+<!-- @format -->
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Teste de Formulário</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      .form-group {
+        margin-bottom: 15px;
+      }
+      label {
+        display: block;
+        margin-bottom: 5px;
+      }
+      input,
+      textarea {
+        width: 100%;
+        padding: 8px;
+      }
+      button {
+        padding: 10px 20px;
+        background: #007bff;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+      #result {
+        margin-top: 20px;
+        padding: 10px;
+        border-radius: 4px;
+      }
+      .success {
+        background: #d4edda;
+        color: #155724;
+      }
+      .error {
+        background: #f8d7da;
+        color: #721c24;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Teste de Envio de Formulário</h1>
+    <form id="testForm">
+      <div class="form-group">
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome" required />
+      </div>
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required />
+      </div>
+      <div class="form-group">
+        <label for="mensagem">Mensagem:</label>
+        <textarea id="mensagem" name="mensagem" rows="4" required></textarea>
+      </div>
+      <button type="submit">Enviar Teste</button>
+    </form>
+    <div id="result"></div>
+
+    <script>
+      document
+        .getElementById("testForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          const form = e.target;
+          const formData = new FormData(form);
+          const resultDiv = document.getElementById("result");
+
+          try {
+            const response = await fetch("process_contact.php", {
+              method: "POST",
+              body: formData,
+            });
+
+            const responseText = await response.text();
+            console.log("Resposta bruta:", responseText);
+
+            try {
+              const data = JSON.parse(responseText);
+              resultDiv.className = data.success ? "success" : "error";
+              resultDiv.textContent = data.message || "Resposta recebida";
+            } catch (e) {
+              resultDiv.className = "error";
+              resultDiv.innerHTML =
+                "Erro ao processar a resposta do servidor:<br>" +
+                "Status: " +
+                response.status +
+                "<br>" +
+                "Resposta: " +
+                responseText;
+            }
+          } catch (error) {
+            resultDiv.className = "error";
+            resultDiv.textContent = "Erro na requisição: " + error.message;
+            console.error("Erro:", error);
+          }
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,807 @@
+/**
+ * Blog page styles - reusa variáveis e tipografia do styles.css
+ *
+ * @format
+ */
+
+/* Reset util para elementos específicos da página */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Cabeçalho fixo do blog */
+.blog-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--color-depth);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: saturate(120%) blur(6px);
+  backdrop-filter: saturate(120%) blur(6px);
+}
+
+.blog-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.blog-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-white);
+  font-weight: 700;
+}
+
+.logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--color-accent), #9c27b0);
+  color: #fff;
+  font-size: 0.95rem;
+  box-shadow: 0 8px 24px rgba(233, 30, 99, 0.25);
+}
+
+.logo-text {
+  color: var(--color-white);
+}
+
+.blog-nav ul {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+}
+
+.blog-nav a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  color: var(--color-gray-light);
+  border-radius: 6px;
+  transition: var(--transition-fast);
+}
+
+.blog-nav a:hover,
+.blog-nav a.active {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Botão hambúrguer no mobile */
+.blog-menu-btn {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: var(--color-depth);
+  border-radius: 8px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+}
+.blog-menu-btn span {
+  width: 20px;
+  height: 2px;
+  background: #fff;
+  transition: var(--transition-fast);
+}
+.blog-menu-btn.active span:nth-child(1) {
+  transform: rotate(45deg) translate(4px, 4px);
+}
+.blog-menu-btn.active span:nth-child(2) {
+  opacity: 0;
+}
+.blog-menu-btn.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(4px, -4px);
+}
+
+/* Layout principal */
+.blog-main {
+  padding: var(--spacing-2xl) 0;
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--spacing-2xl);
+}
+
+/* Cards dos posts */
+.posts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(800px, 1fr));
+  gap: var(--spacing-xl);
+  justify-content: center; /* centraliza quando há espaço extra */
+}
+
+.post-card {
+  background: var(--color-depth);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transform: translateY(0);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  width: 800px;
+  height: 600px;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto; /* centraliza o card */
+}
+.post-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-accent);
+  box-shadow: 0 20px 40px rgba(233, 30, 99, 0.15);
+}
+
+.post-thumb {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: var(--color-primary);
+  height: 360px; /* 60% da altura do card (600px) */
+  flex: 0 0 360px;
+}
+.post-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.post-card:hover .post-thumb img {
+  transform: scale(1.05);
+}
+
+/* ===== Overrides somente para a home do blog (blog.html) ===== */
+/* Escopo em .blog-main garante que páginas de artigo (.article-main) não sejam afetadas */
+.blog-main .posts {
+  grid-template-columns: repeat(2, 430px);
+  justify-content: center;
+}
+.blog-main .post-card {
+  width: 430px;
+  min-height: 590px;
+  height: auto; /* permite que o conteúdo completo apareça e o botão fique visível */
+}
+.blog-main .post-thumb {
+  height: 354px; /* ~60% de 590px */
+  flex: 0 0 354px;
+}
+.blog-main .post-content {
+  display: flex;
+  flex-direction: column;
+}
+.blog-main .post-content .post-readmore {
+  margin-top: auto;
+}
+
+/* Responsividade: 1 coluna em telas menores */
+@media (max-width: 900px) {
+  .blog-main .posts {
+    grid-template-columns: 1fr;
+  }
+  .blog-main .post-card {
+    width: 100%;
+    height: auto;
+  }
+  .blog-main .post-thumb {
+    height: 220px;
+    flex: 0 0 220px;
+  }
+}
+
+.post-content {
+  padding: var(--spacing-xl);
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+.post-content .post-excerpt {
+  flex: 1 1 auto;
+  overflow: visible; /* mostra todo o conteúdo do excerpt */
+}
+.post-content .post-readmore {
+  margin-top: auto; /* garante que o botão fique ao final e sempre visível */
+}
+/* Badge de visualizações por card */
+.views-badge {
+  align-self: flex-end;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--color-gray-medium);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 4px 8px;
+  border-radius: 999px;
+}
+.post-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+.post-title {
+  font-size: 1.25rem;
+  color: var(--color-white);
+}
+.post-date {
+  color: var(--color-gray-medium);
+  font-size: 0.9rem;
+}
+.post-excerpt {
+  color: var(--color-gray-light);
+  margin-bottom: 1rem;
+}
+.post-readmore {
+  align-self: flex-start;
+}
+
+/* Sidebar */
+.sidebar-blog {
+  position: sticky;
+  top: calc(64px + var(--spacing-xl));
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xl);
+}
+
+/* Ajuste de posicionamento da sidebar em telas grandes para equilibrar com cards 800x600 */
+@media (min-width: 1200px) {
+  .sidebar-blog {
+    /* Alinha naturalmente a sidebar com o conteúdo, sem deslocamento negativo */
+    margin-top: 0;
+    top: calc(64px + var(--spacing-xl));
+  }
+  /* Garante que o primeiro widget (Mais Vistos) inicie alinhado ao primeiro card */
+  .widget-popular {
+    margin-top: 0;
+  }
+  /* Quick Links: reduzir altura em 70px (420px -> 350px) no desktop */
+  .widget.widget-links {
+    height: 310px; /* -40px adicionais */
+    overflow: auto;
+  }
+}
+
+/* Popular (Mais Vistos) totalmente visível, sem barra de rolagem e altura automática */
+@media (min-width: 1200px) {
+  .widget.widget-popular {
+    height: auto;
+    overflow: visible;
+  }
+}
+
+.widget {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-xl);
+  width: 280px; /* largura desejada para widgets da lateral */
+  height: 420px; /* altura desejada */
+  overflow: auto; /* rolagem interna caso o conteúdo ultrapasse */
+  box-sizing: border-box;
+}
+.widget-title {
+  color: var(--color-white);
+  font-size: 1.125rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Aumenta verticalmente a caixa de envio de mensagem (Inscreva-se) e remove a barra de rolagem */
+.widget.widget-subscribe {
+  height: 520px; /* mais altura vertical */
+  overflow: visible; /* sem rolagem interna */
+}
+
+/* Popular list */
+.popular-list {
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+  counter-reset: item;
+  margin: 0;
+  padding: 0;
+}
+.popular-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--color-gray-light);
+}
+.popular-list li a {
+  color: var(--color-gray-light);
+}
+.popular-list .views {
+  color: var(--color-gray-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subscribe */
+.form-group {
+  display: grid;
+  gap: 0.375rem;
+  margin-bottom: 0.875rem;
+}
+.form-group label {
+  font-size: 0.9rem;
+  color: var(--color-gray-light);
+}
+.form-group input {
+  background: var(--color-primary);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--color-white);
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-group input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.15);
+}
+.form-message {
+  margin-top: 0.5rem;
+  min-height: 1.25rem;
+  font-size: 0.9rem;
+}
+.privacy {
+  margin-top: 0.5rem;
+  color: var(--color-gray-medium);
+  font-size: 0.85rem;
+}
+
+/* Links Rápidos */
+.quick-links {
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+}
+.quick-links a {
+  color: var(--color-gray-light);
+}
+.quick-links a:hover {
+  color: #fff;
+}
+
+/* Rodapé */
+.blog-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--color-primary);
+  padding: var(--spacing-2xl) 0;
+}
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 1rem;
+  align-items: center;
+}
+.footer-links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.footer-copy {
+  color: var(--color-gray-light);
+  text-align: center;
+}
+.footer-social {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+.footer-social .social-icon {
+  color: var(--color-gray-light);
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  transition: var(--transition-fast);
+}
+.footer-social .social-icon:hover {
+  color: #fff;
+  background: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+/* ===== Estilos para páginas de artigo ===== */
+.article-main {
+  padding-bottom: var(--spacing-2xl);
+}
+
+.article-hero {
+  padding: var(--spacing-2xl) 0 var(--spacing-xl);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0)
+  );
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-gray-medium);
+  font-size: 0.95rem;
+  margin-bottom: var(--spacing-sm);
+}
+.breadcrumb a {
+  color: var(--color-gray-light);
+}
+.breadcrumb a:hover {
+  color: #fff;
+}
+
+.article-title {
+  font-size: clamp(1.75rem, 2.5vw, 2.5rem);
+  margin: 0 0 0.5rem 0;
+}
+.article-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-gray-medium);
+}
+.article-meta .dot {
+  opacity: 0.7;
+}
+
+.article-cover {
+  margin-top: var(--spacing-xl);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.article-cover img {
+  width: 100%;
+  display: block;
+}
+
+.article-body {
+  padding: var(--spacing-2xl) 0;
+}
+
+/* Tipografia do conteúdo */
+.prose {
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.8;
+  color: var(--color-gray-light);
+}
+.prose h2 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+}
+.prose p {
+  margin: 0 0 1rem 0;
+}
+.prose ul {
+  margin: 0 0 1rem 1.25rem;
+}
+.prose li {
+  margin: 0.25rem 0;
+}
+.prose blockquote {
+  margin: 1rem 0;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--color-accent);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
+}
+
+/* Ações do artigo (Curtir) */
+.article-actions {
+  max-width: 800px;
+  margin: 0 auto var(--spacing-xl) auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-gray-light);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+.like-btn:hover {
+  background: var(--color-accent);
+  color: #fff;
+  border-color: var(--color-accent);
+}
+.like-btn.liked {
+  background: rgba(233, 30, 99, 0.15);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+.like-btn.liked .icon {
+  fill: #e91e63;
+  stroke: #e91e63;
+}
+.like-btn .icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Comentários */
+.comments {
+  max-width: 800px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-xl);
+}
+.comments h2 {
+  font-size: 1.25rem;
+  margin-bottom: var(--spacing-md);
+}
+.comment-form {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: var(--spacing-lg);
+}
+.comment-form .row {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 600px) {
+  .comment-form .row {
+    grid-template-columns: 1fr;
+  }
+}
+.comment-form input,
+.comment-form textarea {
+  background: var(--color-primary);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--color-white);
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  outline: none;
+}
+.comment-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+.comment-form input:focus,
+.comment-form textarea:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.15);
+}
+.comment-form .error {
+  color: #ff4d4f;
+  font-size: 0.9rem;
+  min-height: 1.1rem;
+}
+.comment-list {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+}
+.comment-item {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 0.9rem;
+}
+.comment-item .meta {
+  color: var(--color-gray-medium);
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+}
+.comment-item .text {
+  white-space: pre-wrap;
+}
+
+/* Interações do blog */
+.widget-interactions {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-xl);
+}
+
+.like-section {
+  margin-bottom: var(--spacing-lg);
+  text-align: center;
+}
+
+.like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-gray-light);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  font-size: 1rem;
+}
+
+.like-btn:hover {
+  background: var(--color-accent);
+  color: #fff;
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+.like-btn.liked {
+  background: rgba(233, 30, 99, 0.15);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+
+.comment-section h4 {
+  color: var(--color-white);
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.comment-section form {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: var(--spacing-lg);
+}
+
+.comment-section input,
+.comment-section textarea {
+  background: var(--color-primary);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--color-white);
+  padding: 0.75rem;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.comment-section input:focus,
+.comment-section textarea:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.15);
+}
+
+.comment-section textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.comment-section button {
+  background: var(--color-accent);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.comment-section button:hover {
+  background: #d81b60;
+  transform: translateY(-1px);
+}
+
+#commentList {
+  display: grid;
+  gap: 1rem;
+}
+
+.comment-item {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.comment-meta {
+  color: var(--color-gray-medium);
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.comment-meta strong {
+  color: var(--color-white);
+}
+
+.comment-text {
+  color: var(--color-gray-light);
+  line-height: 1.6;
+}
+
+/* Responsividade */
+@media (max-width: 1024px) {
+  .blog-grid {
+    grid-template-columns: 1fr; /* sidebar abaixo */
+  }
+  .sidebar-blog {
+    position: static;
+    top: auto;
+  }
+  /* Em telas menores, widgets ocupam toda a largura e altura automática */
+  .sidebar-blog .widget {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 860px) {
+  .posts {
+    grid-template-columns: 1fr; /* 1 coluna no mobile */
+  }
+  .post-card {
+    width: 100%;
+    height: auto;
+  }
+  .post-card {
+    flex-direction: column; /* empilha no mobile */
+  }
+  .post-thumb {
+    width: 100%;
+    flex: 0 0 auto;
+    height: 200px; /* altura adequada no mobile */
+  }
+}
+
+@media (max-width: 720px) {
+  .blog-menu-btn {
+    display: inline-flex;
+  }
+  .blog-nav {
+    display: none;
+  }
+  .blog-nav.open {
+    display: block;
+  }
+  .blog-nav ul {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 64px;
+    background: var(--color-depth);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.75rem;
+    display: grid;
+    gap: 0.25rem;
+  }
+  .footer-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+}

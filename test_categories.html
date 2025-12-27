@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste das Categorias</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ddd; }
+        .test-link { display: block; margin: 10px 0; padding: 10px; background: #f5f5f5; text-decoration: none; color: #333; }
+        .test-link:hover { background: #e0e0e0; }
+    </style>
+</head>
+<body>
+    <h1>Teste das Páginas de Categoria</h1>
+    
+    <div class="test-section">
+        <h2>Links para as páginas de categoria:</h2>
+        <a href="categories/livros.html" class="test-link">📚 Livros (data-post-id: livros-recomendados)</a>
+        <a href="categories/reviews.html" class="test-link">⭐ Reviews (data-post-id: reviews-ferramentas)</a>
+        <a href="categories/outros.html" class="test-link">📝 Outros (data-post-id: outros-produtividade)</a>
+        <a href="categories/noticias.html" class="test-link">📰 Notícias (data-post-id: noticias-tendencias)</a>
+    </div>
+    
+    <div class="test-section">
+        <h2>Funcionalidades implementadas:</h2>
+        <ul>
+            <li>✅ Botão de curtir com conexão ao banco de dados</li>
+            <li>✅ Sistema de comentários funcional</li>
+            <li>✅ IDs únicos para cada página (data-post-id)</li>
+            <li>✅ JavaScript blog.js carregado em todas as páginas</li>
+            <li>✅ API endpoints funcionais (/api/like.php, /api/comment.php, /api/comments.php)</li>
+        </ul>
+    </div>
+    
+    <div class="test-section">
+        <h2>Para testar:</h2>
+        <ol>
+            <li>Execute o setup.php para criar as tabelas: <a href="setup.php">setup.php</a></li>
+            <li>Acesse cada página de categoria</li>
+            <li>Teste o botão de curtir</li>
+            <li>Teste o sistema de comentários</li>
+            <li>Verifique se os dados são salvos no banco</li>
+        </ol>
+    </div>
+    
+    <div class="test-section">
+        <h2>Estrutura do banco:</h2>
+        <ul>
+            <li><strong>posts:</strong> id, title</li>
+            <li><strong>likes:</strong> post_id, count</li>
+            <li><strong>comments:</strong> id, post_id, name, email, text, created_at</li>
+        </ul>
+    </div>
+</body>
+</html>

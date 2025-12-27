@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minhas Habilidades</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #1f2025;
+      margin: 0;
+      padding: 0;
+      color: #fff;
+    }
+
+    .content {
+      padding: 40px;
+      text-align: center;
+    }
+
+    .intro-section {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 0;
+    }
+
+    .intro-text {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #b0b0b0;
+      margin-bottom: 2rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #ff3b7a;
+      display: block;
+    }
+
+    .stat-label {
+      color: #7a7a80;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+
+    h2 {
+      text-align: center;
+      color: #fff;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #7a7a80;
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    /* GRID FIXO 2 POR LINHA COM ESPAÇO LATERAL */
+    .cards-container {
+      display: grid;
+      grid-template-columns: repeat(2, 460px);
+      justify-content: center;
+      column-gap: 40px;
+      row-gap: 25px;
+      padding: 40px 80px;
+    }
+
+    .card {
+      width: 450px;
+      height: 120px;
+      background: #2a2b31;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+
+    .card h3 {
+      font-size: 16px;
+      margin: 0 0 15px 0;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .skill-icon {
+      width: 24px;
+      height: 24px;
+      background: #ff3b7a;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .progress-bg {
+      background: #3a3b41;
+      border-radius: 5px;
+      overflow: hidden;
+      height: 10px;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar {
+      width: 0%;
+      height: 10px;
+      background: linear-gradient(90deg, #ff3b7a, #ff6b9d);
+      transition: width 1.8s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      animation: shimmer 2s ease-in-out;
+    }
+
+    @keyframes shimmer {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .progress-number {
+      font-weight: bold;
+      color: #ff3b7a;
+      font-size: 14px;
+    }
+
+    .skill-description {
+      font-size: 12px;
+      color: #7a7a80;
+    }
+
+    /* RESPONSIVO */
+    @media (max-width: 1100px) {
+      .cards-container {
+        grid-template-columns: 1fr;
+        padding: 40px 20px;
+      }
+
+      .card {
+        width: 100%;
+      }
+    }
+
+    /* Navegação */
+    .nav-back {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 6px;
+      font-family: inherit;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.05);
+      color: #9796a0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-back:hover {
+      background: #e91e63;
+      color: white;
+      border-color: #e91e63;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+    }
+
+    .nav-back:active {
+      transform: translateY(0);
+      transition: transform 0.1s ease;
+    }
+
+    .nav-back::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.1),
+        rgba(255, 255, 255, 0.05)
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .nav-back:hover::before {
+      opacity: 0.3;
+    }
+  </style>
+</head>
+
+<body>
+
+<a href="index.html" class="nav-back">← Voltar</a>
+
+<div class="content">
+  <h2>Minhas Habilidades</h2>
+  <div class="intro-section">
+    <p class="intro-text">
+      Ao longo da minha jornada profissional, desenvolvi expertise em diversas tecnologias e metodologias. 
+      Minha paixão por aprendizado contínuo me levou a dominar desde linguagens de programação fundamentais 
+      até as mais modernas ferramentas de inteligência artificial e análise de dados.
+    </p>
+    
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-number">5+</span>
+        <div class="stat-label">Anos de Experiência</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">20+</span>
+        <div class="stat-label">Tecnologias Dominadas</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">50+</span>
+        <div class="stat-label">Projetos Concluídos</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">15+</span>
+        <div class="stat-label">Cursos Certificados</div>
+      </div>
+    </div>
+    
+    <p class="subtitle">Role a página para ver meu nível de proficiência em cada tecnologia</p>
+  </div>
+</div>
+
+<section class="cards-container">
+
+  <!-- Linguagens de Programação -->
+  <div class="card" data-progress="90">
+    <h3>
+      <span class="skill-icon">Py</span>
+      Python
+    </h3>
+    <div class="progress-bg"><div class="progress-bar"></div></div>
+    <div class="progress-info">
+      <span class="skill-description">Desenvolvimento, Data Science, IA</span>
+      <div class="progress-number">0%</div>
+    </div>
+  </div>
+
+  <div class="card" data-progress="85">
+    <h3>
+      <span class="skill-icon">JS</span>
+      JavaScript
+    </h3>
+    <div class="progress-bg"><div class="progress-bar"></div></div>
+    <div class="progress-info">
+      <span class="skill-description">Frontend, Backend, APIs</span>
+      <div class="progress-number">0%</div>
+    </div>
+  </div>
+
+  <div class="card" data-progress="80">
+    <h3>
+      <span class="skill-icon">H5</span>
+      HTML5 & CSS3
+    </h3>
+    <div class="progress-bg"><div class="progress-bar"></div></div>
+    <div class="progress-info">
+      <span class="skill-description">Layouts responsivos, animações</span>
+      <div class="progress-number">0%</div>
+    </div>
+  </div>
+
+  <div class="card" data-progress="75">
+    <h3>
+      <span class="skill-icon">Re</span>
+      React
+    </h3>
+    <div class="progress-bg"><div class="progress-bar"></div></div>
+    <div class="progress-info">
+      <span class="skill-description">Componentes, Hooks, Context</span>
+      <div class="progress-number">0%</div>
+    </div>
+  </div>
+
+  <!-- Frameworks e Bibliotecas -->
+  <div class="card" data-progress="70">
+    <h3>
+      <span class="skill-icon">Nd</span>
+      Node.js
+    </h3>
+    <div class="progress-bg"><div class="progress-bar"></div></div>
+    <div class="progress-info">
+      <span class="skill-description">APIs REST, Express, MongoDB</span>
+      <div class="progress-number">0%</div>
+    </div>
+  </div>
+
+  <div class="card" data-progress="65">
+    <h3>
+      <span class="skill-icon">Dj</span>
+      Django
+    </h3>
+    <div class="progress-bg"><div class="progress-bar"></div></div>
+    <div class="progress-info">
+      <span class="skill-description">Web apps, REST APIs</span>
+      <div class="progress-number">0%</div>
+    </div>
+  </div>
+
+  <!-- Data Science e IA -->
+  <div class="card" data-progress="80">
+    <h3>
+      <span class="skill-icon">Pd</span>
+      Pandas & NumPy
+    </h3>
+    <div class="progress-bg"><div class="progress-bar"></div></div>
+    <div class="progress-info">
+      <span class="skill-description">Análise e manipulação de dados</span>
+      <div class="progress-number">0%</div>
+    </div>
+  </div>
+
+  <div class="card" data-progress="75">
+    <h3>
+      <span class="skill-icon">ML</span>
+      Machine Learning
+    </h3>
+    <div class="progress-bg"><div class="progress-bar"></div></div>
+    <div class="progress-info">
+      <span class="skill-description">Scikit-learn, TensorFlow</span>
+      <div class="progress-number">0%</div>
+    </div>
+  </div>
+
+  <!-- Bancos de Dados -->
+  <div class="card" data-progress="70">
+    <h3>
+      <span class="skill-icon">SQ</span>
+      SQL
+    </h3>
+    <div class="progress-bg"><div class="progress-bar"></div></div>
+    <div class="progress-info">
+      <span class="skill-description">MySQL, PostgreSQL, SQLite</span>
+      <div class="progress-number">0%</div>
+    </div>
+  </div>
+
+  <div class="card" data-progress="65">
+    <h3>
+      <span class="skill-icon">Mo</span>
+      MongoDB
+    </h3>
+    <div class="progress-bg"><div class="progress-bar"></div></div>
+    <div class="progress-info">
+      <span class="skill-description">NoSQL, Agregações</span>
+      <div class="progress-number">0%</div>
+    </div>
+  </div>
+
+  <!-- Ferramentas e DevOps -->
+  <div class="card" data-progress="75">
+    <h3>
+      <span class="skill-icon">Git</span>
+      Git & GitHub
+    </h3>
+    <div class="progress-bg"><div class="progress-bar"></div></div>
+    <div class="progress-info">
+      <span class="skill-description">Controle de versão, colaboração</span>
+      <div class="progress-number">0%</div>
+    </div>
+  </div>
+
+  <div class="card" data-progress="60">
+    <h3>
+      <span class="skill-icon">Dk</span>
+      Docker
+    </h3>
+    <div class="progress-bg"><div class="progress-bar"></div></div>
+    <div class="progress-info">
+      <span class="skill-description">Containerização, deploy</span>
+      <div class="progress-number">0%</div>
+    </div>
+  </div>
+
+  <!-- Design e UX -->
+  <div class="card" data-progress="70">
+    <h3>
+      <span class="skill-icon">Fg</span>
+      Figma
+    </h3>
+    <div class="progress-bg"><div class="progress-bar"></div></div>
+    <div class="progress-info">
+      <span class="skill-description">Prototipagem, UI Design</span>
+      <div class="progress-number">0%</div>
+    </div>
+  </div>
+
+  <div class="card" data-progress="65">
+    <h3>
+      <span class="skill-icon">UX</span>
+      UX/UI Design
+    </h3>
+    <div class="progress-bg"><div class="progress-bar"></div></div>
+    <div class="progress-info">
+      <span class="skill-description">Experiência do usuário</span>
+      <div class="progress-number">0%</div>
+    </div>
+  </div>
+
+  <!-- Cursos de IA e Tecnologia -->
+  <div class="card" data-progress="65">
+    <h3>
+      <span class="skill-icon">IA</span>
+      IA Generativa para RH
+    </h3>
+    <div class="progress-bg"><div class="progress-bar"></div></div>
+    <div class="progress-info">
+      <span class="skill-description">Automação de processos de RH</span>
+      <div class="progress-number">0%</div>
+    </div>
+  </div>
+
+  <div class="card" data-progress="60">
+    <h3>
+      <span class="skill-icon">FC</span>
+      IA para Finanças
+    </h3>
+    <div class="progress-bg"><div class="progress-bar"></div></div>
+    <div class="progress-info">
+      <span class="skill-description">Análise financeira com IA</span>
+      <div class="progress-number">0%</div>
+    </div>
+  </div>
+
+  <div class="card" data-progress="55">
+    <h3>
+      <span class="skill-icon">n8</span>
+      Automação com n8n
+    </h3>
+    <div class="progress-bg"><div class="progress-bar"></div></div>
+    <div class="progress-info">
+      <span class="skill-description">Workflows e agentes de IA</span>
+      <div class="progress-number">0%</div>
+    </div>
+  </div>
+
+  <div class="card" data-progress="50">
+    <h3>
+      <span class="skill-icon">LL</span>
+      LLMs para Negócios
+    </h3>
+    <div class="progress-bg"><div class="progress-bar"></div></div>
+    <div class="progress-info">
+      <span class="skill-description">Modelos de linguagem aplicados</span>
+      <div class="progress-number">0%</div>
+    </div>
+  </div>
+
+  <div class="card" data-progress="45">
+    <h3>
+      <span class="skill-icon">Vi</span>
+      Geração de Vídeos IA
+    </h3>
+    <div class="progress-bg"><div class="progress-bar"></div></div>
+    <div class="progress-info">
+      <span class="skill-description">Criação de conteúdo visual</span>
+      <div class="progress-number">0%</div>
+    </div>
+  </div>
+
+  <div class="card" data-progress="40">
+    <h3>
+      <span class="skill-icon">Li</span>
+      Mineração LinkedIn
+    </h3>
+    <div class="progress-bg"><div class="progress-bar"></div></div>
+    <div class="progress-info">
+      <span class="skill-description">Análise de dados profissionais</span>
+      <div class="progress-number">0%</div>
+    </div>
+  </div>
+
+  <div class="card" data-progress="35">
+    <h3>
+      <span class="skill-icon">SR</span>
+      Sistemas de Recomendação
+    </h3>
+    <div class="progress-bg"><div class="progress-bar"></div></div>
+    <div class="progress-info">
+      <span class="skill-description">Algoritmos de recomendação</span>
+      <div class="progress-number">0%</div>
+    </div>
+  </div>
+
+  <div class="card" data-progress="70">
+    <h3>
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=50&h=50&q=80" alt="Deep Learning" style="width: 24px; height: 24px; border-radius: 50%; object-fit: cover;">
+      Deep Learning - Detecção Sonolência
+    </h3>
+    <div class="progress-bg"><div class="progress-bar"></div></div>
+    <div class="progress-info">
+      <span class="skill-description">Reconhecimento facial, detecção de fadiga</span>
+      <div class="progress-number">0%</div>
+    </div>
+  </div>
+
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const cards = document.querySelectorAll(".card");
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const card = entry.target;
+        const bar = card.querySelector(".progress-bar");
+        const number = card.querySelector(".progress-number");
+        const target = parseInt(card.dataset.progress);
+
+        const duration = 1800;
+        const startTime = performance.now();
+        const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+
+        function animate(time) {
+          const elapsed = time - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const easedProgress = easeOutCubic(progress);
+          const value = Math.floor(easedProgress * target);
+
+          bar.style.width = value + "%";
+          number.textContent = value + "%";
+
+          if (progress < 1) requestAnimationFrame(animate);
+        }
+
+        requestAnimationFrame(animate);
+        observer.unobserve(card);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  cards.forEach(card => observer.observe(card));
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al-Amin Bali - Revelador</title>
+    <meta name="description" content="Portfólio profissional de Al-Amin Bali - Especialista em desenvolvimento web e design">
+    <meta property="og:title" content="Al-Amin Bali - Revelador">
+    <meta property="og:description" content="Portfólio profissional de Al-Amin Bali - Especialista em desenvolvimento web e design">
+    <meta property="og:image" content="/og-image.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assets/css/video-section.css">
+
+     <style>
+     /* RESET */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #000;
+    }
+
+    .video-section {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("minha_imagem/meu.png");
+      background-size: cover;
+      background-position: right center;
+      filter: grayscale(100%);
+      opacity: 0.41;
+      z-index: 1;
+    }
+
+    .video-section::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.65);
+      z-index: 2;
+    }
+
+    .video-content,
+    .video-iframe {
+      position: relative;
+      z-index: 3;
+    }
+
+    .video-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-button {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .video-button span {
+      font-size: 36px;
+      color: #000;
+      user-select: none;
+    }
+
+    .video-button::before,
+    .video-button::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      animation: pulse 2s infinite;
+    }
+
+    .video-button::after {
+      animation-delay: 1s;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+
+    .video-iframe {
+      display: none;
+      width: 80%;
+      max-width: 900px;
+      aspect-ratio: 16 / 9;
+      position: relative;
+    }
+
+    .video-iframe iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 8px;
+    }
+
+    /* BOTÃO FECHAR */
+    .close-button {
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 20px;
+      color: #000;
+      z-index: 4;
+    }
+
+    @media (max-width: 768px) {
+      .video-button {
+        width: 80px;
+        height: 80px;
+      }
+      .video-button span {
+        font-size: 28px;
+      }
+      .video-iframe {
+        width: 95%;
+      }
+      .close-button {
+        top: -30px;
+        right: -30px;
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+      }
+    }
+    @media (max-width: 768px) {
+     .video-section::before {
+    background-size: contain;   /* mostra a imagem inteira */
+    background-position: center;
+    background-repeat:no-repeat;
+  }
+
+  .video-button span {
+    font-size: 28px;
+  }
+  .video-iframe {
+    width: 95%;
+  }
+}
+
+  /* Estilo do botão Contate-me */
+  .hero-contact-link {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    background: linear-gradient(135deg, #ff69b4 0%, #1a1a1a 100%);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 0;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-top: 1.5rem;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-contact-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ff1493 0%, #000000 100%);
+    transition: left 0.3s ease;
+    z-index: -1;
+  }
+
+  .hero-contact-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 20, 147, 0.4);
+    color: #ffffff;
+  }
+
+  .hero-contact-link:hover::before {
+    left: 0;
+  }
+  </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+            <!-- Profile Section -->
+            <div class="profile-section">
+                <div class="profile-image">
+                    <img src="./portifolio/marcos2.jpeg" alt="Al-Amin Bali" />
+                </div>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#home" class="nav-item active" data-section="home">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <polyline points="9,22 9,12 15,12 15,22"/>
+                        </svg>
+                        CASA
+                    </a></li>
+                    <li><a href="#caracteristicas" class="nav-item" data-section="caracteristicas">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                            <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+                        </svg>
+                        CARACTERÍSTICAS
+                    </a></li>
+                    <li><a href="#pasta" class="nav-item" data-section="pasta">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                        </svg>
+                        PASTA
+                    </a></li>
+                    <li><a href="#curriculo" class="nav-item" data-section="curriculo">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+                        </svg>
+                        CURRÍCULO
+                    </a></li>
+                    <li><a href="#projetos" class="nav-item" data-section="projetos">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                        HABILIDADES
+                    </a></li>
+                    <li><a href="#video" class="nav-item" data-section="video">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M23 7l-7 5 7 5V7z"/>
+                            <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                        </svg>
+                        MEU VÍDEO
+                    </a></li>
+                    <li><a href="#blogue" class="nav-item" data-section="blogue">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                        </svg>
+                        BLOGUE
+                    </a></li>
+                    <li><a href="#contato" class="nav-item" data-section="contato">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                        CONTATO
+                    </a></li>
+                </ul>
+            </nav>
+
+            <!-- Contate-me Section -->
+            <div class="sidebar-contact-box">
+                <div class="contact-me">Contate-me:</div>
+                <div class="social-icons">
+                    <a href="https://instagram.com" target="_blank" class="social-icon" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2c2.717 0 3.056.01 4.122.06 1.065.05 1.79.217 2.428.465.66.254 1.216.598 1.772 1.153.509.5.922 1.096 1.153 1.772.247.637.415 1.363.465 2.428.047 1.066.06 1.405.06 4.122 0 2.717-.01 3.056-.06 4.122-.05 1.065-.218 1.79-.465 2.428a4.883 4.883 0 0 1-1.153 1.772c-.5.508-1.096.922-1.772 1.153-.637.247-1.363.415-2.428.465-1.066.047-1.405.06-4.122.06-2.717 0-3.056-.01-4.122-.06-1.065-.05-1.79-.218-2.428-.465a4.89 4.89 0 0 1-1.772-1.153 4.904 4.904 0 0 1-1.153-1.772c-.248-.637-.415-1.363-.465-2.428C2.013 15.056 2 14.717 2 12c0-2.717.01-3.056.06-4.122.05-1.066.217-1.79.465-2.428a4.88 4.88 0 0 1 1.153-1.772A4.897 4.897 0 0 1 5.45 2.525c.638-.248 1.362-.415 2.428-.465C8.944 2.013 9.283 2 12 2zm0 1.5c-2.67 0-2.986.01-4.04.059-.976.045-1.505.207-1.857.344-.466.182-.8.398-1.15.748-.35.35-.566.684-.748 1.15-.137.352-.3.88-.344 1.857-.048 1.055-.059 1.37-.059 4.04 0 2.67.01 2.986.059 4.04.045.977.207 1.505.344 1.858.182.466.399.8.748 1.15.35.35.684.566 1.15.748.352.137.88.3 1.857.344 1.054.048 1.37.059 4.04.059 2.67 0 2.986-.01 4.04-.059.977-.044 1.505-.207 1.858-.344.466-.182.8-.399 1.15-.748.35-.35.566-.684.748-1.15.137-.352.3-.88.344-1.857.048-1.055.059-1.37.059-4.04 0-2.67-.01-2.986-.059-4.04-.045-.977-.207-1.505-.344-1.858a3.11 3.11 0 0 0-.748-1.15 3.11 3.11 0 0 0-1.15-.748c-.353-.137-.88-.3-1.857-.344-1.054-.048-1.37-.059-4.04-.059zm0 2.5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm7.5-2a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+                        </svg>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" class="social-icon" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                        </svg>
+                    </a>
+                    <a href="https://github.com" target="_blank" class="social-icon" aria-label="GitHub">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.6.113.82-.26.82-.577 0-.283-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.386-1.332-1.755-1.332-1.755-1.087-.744.084-.729.084-.729 1.205.085 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.776.417-1.305.76-1.605-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="sidebar">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- DEMOS vertical text -->
+        <div class="demos-vertical">DEMOS</div>
+
+        <!-- Home Section -->
+        <section class="section" id="home">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="hero-image">
+                        <img src="./portifolio/marcos.jpg" alt="Al-Amin Bali" />
+                        <div class="hero-image-border"></div>
+                    </div>
+                    <h1 class="hero-title">Marcos Roberto</h1>
+                    
+                    <!-- Conteúdo animado com estrutura estável -->
+                    <div class="typing-animation-container">
+                        <span class="typing-static">Eu sou </span>
+                        <span class="typing-dynamic" id="typing-dynamic"></span>
+                    </div>
+                    
+                    <a href="#contato" class="hero-contact-link">Contate-me</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Características Section -->
+        <section class="section hidden" id="caracteristicas">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow">CARACTERÍSTICAS</span>
+                    <h2>O que eu faço</h2>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                            <line x1="8" y1="21" x2="16" y2="21"/>
+                            <line x1="12" y1="17" x2="12" y2="21"/>
+                        </svg>
+                        <h3>Desenvolvimento Web</h3>
+                        <p>Criação de websites modernos e responsivos com as melhores práticas do mercado.</p>
+                    </div>
+                    <div class="feature-card">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="m7.5 4.27 9 5.15"/>
+                            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                            <path d="m3.3 7 8.7 5 8.7-5"/>
+                            <path d="M12 22V12"/>
+                        </svg>
+                        <h3>Design UI/UX</h3>
+                        <p>Interfaces intuitivas e experiências de usuário que convertem visitantes em clientes.</p>
+                    </div>
+                    <div class="feature-card">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="16 18 22 12 16 6"/>
+                            <polyline points="8 6 2 12 8 18"/>
+                        </svg>
+                        <h3>Desenvolvimento</h3>
+                        <p>Soluções técnicas robustas e escaláveis para o crescimento do seu negócio.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pasta Section -->
+        <section class="section" id="pasta">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow">PORTFÓLIO</span>
+                    <h2>Meus trabalhos recentes</h2>
+                </div>
+                <div class="portfolio-grid">
+                    <div class="portfolio-card">
+                        <div class="portfolio-image">
+                            <a href="#" class="image-link">
+                                <img src="./portifolio/portfolio-01.png" alt="Projeto Web" class="portfolio-img"/>
+                            </a>
+                        </div>
+                        <div class="portfolio-content">
+                        <h3>Data-Driven Web Architecture  </h3>
+                            <p>Sempre focado em performance e análise de dados</p>
+                            <div class="portfolio-meta">
+                                <span class="portfolio-tag">Web Development</span>
+                                <div class="likes-counter" aria-label="Curtidas">
+                                    <svg class="heart-icon" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                    <span class="likes-count">360</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-card">
+                        <div class="portfolio-image">
+                            <a href="#" class="image-link">
+                                <img src="./portifolio/hamburguer.png" alt="Design UI/UX" class="portfolio-img"/>
+                            </a>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3>Pizza Data Pricing   </h3>
+                            <p>Estratégias de preços dinâmicos guiadas por dados e comportamento do cliente</p>
+                            <div class="portfolio-meta">
+                                <span class="portfolio-tag">Smart Pricing Insights</span>
+                                <div class="likes-counter" aria-label="Curtidas">
+                                    <svg class="heart-icon" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                    <span class="likes-count">289</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-card">
+                        <div class="portfolio-image">
+                            <a href="#" class="image-link">
+                                <img src="./portifolio/portifolio-3.png" alt="E-commerce" class="portfolio-img"/>
+                            </a>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3>Insights que Convertem: Dados no E-commerce</h3>
+                            <p>Do clique ao carrinho: decisões guiadas por dados</p>
+                            <div class="portfolio-meta">
+                                <span class="portfolio-tag">E-commerce</span>
+                                <div class="likes-counter" aria-label="Curtidas">
+                                    <svg class="heart-icon" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                    <span class="likes-count">421</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-card">
+                        <div class="portfolio-image">
+                            <a href="#" class="image-link">
+                                <img src="./portifolio/analisedados.png" alt="Análise de Dados" class="portfolio-img"/>
+                            </a>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3>Estratégias de Análise de Dados</h3>
+                            <p>Modelos preditivos e análise de dados avançada para tomada de decisão</p>
+                            <div class="portfolio-meta">
+                                <span class="portfolio-tag">Sistema Hospitalar</span>
+                                <div class="likes-counter" aria-label="Curtidas">
+                                    <svg class="heart-icon" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                    <span class="likes-count">378</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-card">
+                        <div class="portfolio-image">
+                            <a href="#" class="image-link">
+                                <img src="./portifolio/cienciadados.png" alt="Análise de Dados" class="portfolio-img"/>
+                            </a>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3>Decisões mais rápidas com dados</h3>
+                            <p>Modelos preditivos e análise de dados avançada para tomada de decisão</p>
+                            <div class="portfolio-meta">
+                                <span class="portfolio-tag">Data Science</span>
+                                <div class="likes-counter" aria-label="Curtidas">
+                                    <svg class="heart-icon" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                    <span class="likes-count">378</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-card">
+                        <div class="portfolio-image">
+                            <a href="#" class="image-link">
+                                <img src="./portifolio/portifolio6.png" alt="Análise de Dados" class="portfolio-img"/>
+                            </a>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3>Insights para Lojas de Delivery</h3>
+                            <p>Transformando dados em estratégias que aumentam pedidos e fidelizam clientes</p>
+                            <div class="portfolio-meta">
+                                <span class="portfolio-tag">Loja  Delivery</span>
+                                <div class="likes-counter" aria-label="Curtidas">
+                                    <svg class="heart-icon" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                    <span class="likes-count">378</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Currículo Section -->
+        <section class="section" id="curriculo">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow">7+ ANOS DE EXPERIÊNCIA</span>
+                    <h2>Meu currículo</h2>
+                </div>
+                <div class="resume-tabs">
+                    <button class="tab-btn active" data-tab="educacao">Educação</button>
+                    <button class="tab-btn" data-tab="experiencia">Experiência</button>
+                    <button class="tab-btn" data-tab="baixar-cv">Baixar CV</button>
+                    <button class="tab-btn" data-tab="entrevista">Entrevista</button>
+                </div>
+                <div class="resume-content">
+                    <!-- Educação Tab -->
+                    <div class="tab-content active" id="educacao">
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-year">2007 - 2010</div>
+                                <div class="timeline-content education-content">
+                                    <h3>Qualidade da Educação</h3>
+                                    <div class="timeline-details">
+                                        <div class="timeline-detail">
+                                            <h4>Portfólio Pessoal 1º de Abril</h4>
+                                            <span class="timeline-company">Universidade de DVI (1997 - 2001)</span>
+                                            <span class="score">4.30/5</span>
+                                        </div>
+                                        <p>A educação deve ser muito interativa. Ut tincidunt est ac dolor aliquam sodales. Phasellus sed mauris hendrerit, laoreet sem in, lobortis mauris hendrerit ante.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-year">2000 - 2002</div>
+                                <div class="timeline-content education-content">
+                                    <h3>Exemplos de Portfólio Pessoal</h3>
+                                    <div class="timeline-details">
+                                        <div class="timeline-detail">
+                                            <h4>Faculdade de Estudos</h4>
+                                            <span class="timeline-company">Faculdade de Estudos (2000 - 2002)</span>
+                                            <span class="score">4.50/5</span>
+                                        </div>
+                                        <p>Mecenas finibus nec sem ut imperdiet. Ut tincidunt est ac dolor aliquam sodales. Phasellus sed mauris hendrerit, laoreet sem in, lobortis mauris hendrerit ante.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-year">1997 - 2001</div>
+                                <div class="timeline-content education-content">
+                                    <h3>Dicas para Portfólio Pessoal</h3>
+                                    <div class="timeline-details">
+                                        <div class="timeline-detail">
+                                            <h4>Universidade de Estudos</h4>
+                                            <span class="timeline-company">Universidade de Estudos (1997 - 2001)</span>
+                                            <span class="score">4.80/5</span>
+                                        </div>
+                                        <p>Se você for usar uma passagem. Ut tincidunt est ac dolor aliquam sodales. Phasellus sed mauris hendrerit, laoreet sem in, lobortis mauris hendrerit ante.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Experiência Tab -->
+                    <div class="tab-content" id="experiencia">
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-year">2022 - Atual</div>
+                                <div class="timeline-content experience-content">
+                                    <h3>Desenvolvedor Full Stack</h3>
+                                    <div class="timeline-details">
+                                        <div class="timeline-detail">
+                                            <h4>Empresa de Tecnologia Inovadora</h4>
+                                            <span class="timeline-company">São Paulo, SP</span>
+                                        </div>
+                                        <ul class="experience-list">
+                                            <li>Desenvolvimento e manutenção de aplicações web responsivas</li>
+                                            <li>Implementação de APIs RESTful para integração entre sistemas</li>
+                                            <li>Colaboração com equipes de design para implementação de interfaces modernas</li>
+                                            <li>Otimização de desempenho e resolução de problemas complexos</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-year">2019 - 2022</div>
+                                <div class="timeline-content experience-content">
+                                    <h3>Analista de Dados</h3>
+                                    <div class="timeline-details">
+                                        <div class="timeline-detail">
+                                            <h4>Empresa de Análise de Dados</h4>
+                                            <span class="timeline-company">Remoto</span>
+                                        </div>
+                                        <ul class="experience-list">
+                                            <li>Análise de grandes conjuntos de dados para identificação de tendências</li>
+                                            <li>Criação de dashboards interativos para visualização de dados</li>
+                                            <li>Desenvolvimento de modelos preditivos usando Python e bibliotecas de machine learning</li>
+                                            <li>Automação de relatórios e processos de análise de dados</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-year">2017 - 2019</div>
+                                <div class="timeline-content experience-content">
+                                    <h3>Desenvolvedor Júnior</h3>
+                                    <div class="timeline-details">
+                                        <div class="timeline-detail">
+                                            <h4>Startup de Tecnologia</h4>
+                                            <span class="timeline-company">Belo Horizonte, MG</span>
+                                        </div>
+                                        <ul class="experience-list">
+                                            <li>Desenvolvimento de funcionalidades para aplicações web</li>
+                                            <li>Participação ativa em revisões de código e planejamento ágil</li>
+                                            <li>Implementação de testes unitários e de integração</li>
+                                            <li>Suporte técnico e resolução de problemas reportados pelos usuários</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Baixar CV Tab -->
+                    <div class="tab-content" id="baixar-cv">
+                        <section style="text-align: center; padding: 2rem; max-width: 800px; margin: 0 auto;">
+                            <h2 style="color: var(--color-white); margin-bottom: 1.5rem; font-size: 2rem;">Baixar Currículo</h2>
+                            <p style="color: var(--color-gray-light); font-size: 1.1rem; line-height: 1.6; margin-bottom: 2rem;">
+                                Sou Marcos Roberto, desenvolvedor e estudante de Ciência de Dados, com foco em Python, Machine Learning, 
+                                desenvolvimento web e análise de dados. Clique abaixo para baixar meu currículo atualizado em PDF.
+                            </p>
+
+                            <!-- Prévia visual -->
+                            <div style="margin: 2rem 0; padding: 1.5rem; background: var(--color-depth); border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1);">
+                                <div style="width: 120px; height: 120px; margin: 0 auto 1rem; background: rgba(var(--color-accent-rgb), 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--color-accent);">
+                                    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                                        <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+                                    </svg>
+                                </div>
+                                <p style="color: var(--color-gray-medium); margin: 0; font-size: 0.9rem;">Curriculo_Marcos_Roberto.pdf</p>
+                            </div>
+
+                            <!-- Botão de download com feedback -->
+                            <div class="download-wrapper" style="margin-bottom: 2rem;">
+                                <a href="curriculo/curriculo.pdf" download="Curriculo_Marcos_Roberto.pdf" 
+                                   id="downloadCvBtn"
+                                   class="download-btn"
+                                   style="display: inline-flex; align-items: center; gap: 0.75rem; padding: 1rem 2rem; background: var(--color-accent); color: white; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 1rem; transition: all 0.3s ease; cursor: pointer;">
+                                    <span class="btn-text">📄 Baixar Currículo em PDF</span>
+                                    <span class="btn-loader" style="display: none; margin-left: 8px;">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="spinner">
+                                            <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+                                        </svg>
+                                    </span>
+                                </a>
+                                <div id="downloadStatus" class="download-status" style="margin-top: 10px; color: var(--color-accent); font-size: 0.9rem; height: 20px;"></div>
+                            </div>
+
+                            <!-- Links extras -->
+                            <p style="margin-top: 2rem; color: var(--color-gray-light);">
+                                🔗 <a href="https://linkedin.com/in/marcos-roberto" target="_blank" style="color: var(--color-accent); text-decoration: none; margin: 0 0.5rem;">LinkedIn</a> | 
+                                💻 <a href="https://github.com/DedicatedDevExpert" target="_blank" style="color: var(--color-accent); text-decoration: none; margin: 0 0.5rem;">GitHub</a>
+                            </p>
+                        </section>
+                        
+                        <style>
+                            #curriculo a[href*="curriculo.pdf"]:hover {
+                                background: #d81b60 !important;
+                                transform: translateY(-2px);
+                                box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+                            }
+                            
+                            #curriculo a[href*="linkedin"],
+                            #curriculo a[href*="github"] {
+                                transition: color 0.3s ease;
+                            }
+                            
+                            #curriculo a[href*="linkedin"]:hover,
+                            #curriculo a[href*="github"]:hover {
+                                color: #ff4d8d !important;
+                                text-decoration: underline;
+                            }
+                        </style>
+                        
+                        <style>
+                            .resume-download-container {
+                                max-width: 900px;
+                                margin: 0 auto;
+                                padding: 2rem 1rem;
+                            }
+                            
+                            .resume-header {
+                                text-align: center;
+                                margin-bottom: 2.5rem;
+                            }
+                            
+                            .resume-header h2 {
+                                color: var(--color-text);
+                                margin-bottom: 1rem;
+                                font-size: 2rem;
+                            }
+                            
+                            .resume-subtitle {
+                                color: var(--color-gray-light);
+                                font-size: 1.1rem;
+                                max-width: 700px;
+                                margin: 0 auto;
+                                line-height: 1.6;
+                            }
+                            
+                            .resume-preview-container {
+                                background: var(--color-depth);
+                                border-radius: 12px;
+                                padding: 2rem;
+                                margin-bottom: 2rem;
+                                display: flex;
+                                flex-wrap: wrap;
+                                gap: 2rem;
+                                align-items: center;
+                            }
+                            
+                            .resume-preview {
+                                flex: 1;
+                                min-width: 250px;
+                                display: flex;
+                                align-items: center;
+                                gap: 1rem;
+                            }
+                            
+                            .resume-icon {
+                                width: 80px;
+                                height: 80px;
+                                background: rgba(var(--color-accent-rgb), 0.1);
+                                border-radius: 12px;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                color: var(--color-accent);
+                                flex-shrink: 0;
+                            }
+                            
+                            .resume-icon svg {
+                                width: 40px;
+                                height: 40px;
+                            }
+                            
+                            .resume-meta {
+                                flex: 1;
+                            }
+                            
+                            .file-name {
+                                display: block;
+                                font-weight: 600;
+                                color: var(--color-text);
+                                margin-bottom: 0.5rem;
+                                font-size: 1.1rem;
+                            }
+                            
+                            .file-size {
+                                color: var(--color-gray-light);
+                                font-size: 0.9rem;
+                            }
+                            
+                            .resume-actions {
+                                flex: 1;
+                                min-width: 250px;
+                            }
+                            
+                            .download-btn {
+                                display: inline-flex;
+                                align-items: center;
+                                gap: 0.75rem;
+                                padding: 1rem 2rem;
+                                border-radius: 8px;
+                                font-weight: 600;
+                                text-decoration: none;
+                                transition: all 0.3s ease;
+                                width: 100%;
+                                justify-content: center;
+                                margin-bottom: 1.5rem;
+                                font-size: 1rem;
+                            }
+                            
+                            .download-btn.primary {
+                                background-color: var(--color-accent);
+                                color: white;
+                                border: 2px solid var(--color-accent);
+                            }
+                            
+                            .download-btn.primary:hover {
+                                background-color: transparent;
+                                color: var(--color-accent);
+                                transform: translateY(-2px);
+                                box-shadow: 0 4px 12px rgba(var(--color-accent-rgb), 0.3);
+                            }
+                            
+                            .download-btn .icon {
+                                width: 20px;
+                                height: 20px;
+                            }
+                            
+                            .resume-stats {
+                                display: grid;
+                                grid-template-columns: repeat(3, 1fr);
+                                gap: 1rem;
+                                text-align: center;
+                            }
+                            
+                            .stat-item {
+                                padding: 1rem;
+                                background: rgba(var(--color-accent-rgb), 0.05);
+                                border-radius: 8px;
+                                border: 1px solid rgba(var(--color-accent-rgb), 0.1);
+                            }
+                            
+                            .stat-number {
+                                display: block;
+                                font-size: 1.5rem;
+                                font-weight: 700;
+                                color: var(--color-accent);
+                                margin-bottom: 0.25rem;
+                            }
+                            
+                            .stat-label {
+                                font-size: 0.85rem;
+                                color: var(--color-gray-light);
+                                font-weight: 500;
+                            }
+                            
+                            .resume-highlights {
+                                margin: 3rem 0;
+                            }
+                            
+                            .resume-highlights h3 {
+                                text-align: center;
+                                color: var(--color-text);
+                                margin-bottom: 2rem;
+                                font-size: 1.5rem;
+                            }
+                            
+                            .highlights-grid {
+                                display: grid;
+                                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                                gap: 1.5rem;
+                            }
+                            
+                            .highlight-card {
+                                background: var(--color-depth);
+                                border-radius: 12px;
+                                padding: 1.5rem;
+                                display: flex;
+                                align-items: flex-start;
+                                gap: 1rem;
+                                transition: all 0.3s ease;
+                                border: 1px solid rgba(var(--color-accent-rgb), 0.1);
+                            }
+                            
+                            .highlight-card:hover {
+                                transform: translateY(-5px);
+                                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+                                border-color: rgba(var(--color-accent-rgb), 0.3);
+                            }
+                            
+                            .highlight-icon {
+                                background: rgba(var(--color-accent-rgb), 0.1);
+                                width: 48px;
+                                height: 48px;
+                                border-radius: 50%;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                flex-shrink: 0;
+                                color: var(--color-accent);
+                            }
+                            
+                            .highlight-icon svg {
+                                width: 24px;
+                                height: 24px;
+                            }
+                            
+                            .highlight-content h4 {
+                                margin: 0 0 0.5rem 0;
+                                color: var(--color-text);
+                                font-size: 1.1rem;
+                                font-weight: 600;
+                            }
+                            
+                            .highlight-content p {
+                                margin: 0;
+                                color: var(--color-gray-light);
+                                font-size: 0.95rem;
+                                line-height: 1.5;
+                            }
+                            
+                            .resume-contact {
+                                text-align: center;
+                                margin-top: 3rem;
+                                padding-top: 2rem;
+                                border-top: 1px solid var(--color-border);
+                            }
+                            
+                            .resume-contact p {
+                                color: var(--color-gray-light);
+                                margin-bottom: 1.5rem;
+                                font-size: 1.1rem;
+                            }
+                            
+                            .contact-options {
+                                display: flex;
+                                gap: 1.5rem;
+                                justify-content: center;
+                                flex-wrap: wrap;
+                            }
+                            
+                            .contact-link {
+                                display: inline-flex;
+                                align-items: center;
+                                gap: 0.5rem;
+                                padding: 0.75rem 1.5rem;
+                                background: var(--color-depth);
+                                border-radius: 8px;
+                                color: var(--color-text);
+                                text-decoration: none;
+                                transition: all 0.3s ease;
+                                border: 1px solid var(--color-border);
+                                font-weight: 500;
+                            }
+                            
+                            .contact-link:hover {
+                                background: var(--color-accent);
+                                color: white;
+                                border-color: var(--color-accent);
+                                transform: translateY(-2px);
+                            }
+                            
+                            .contact-link svg {
+                                width: 18px;
+                                height: 18px;
+                            }
+                            
+                            @media (max-width: 768px) {
+                                .resume-preview-container {
+                                    flex-direction: column;
+                                    text-align: center;
+                                }
+                                
+                                .resume-preview {
+                                    justify-content: center;
+                                    text-align: center;
+                                }
+                                
+                                .resume-actions {
+                                    width: 100%;
+                                }
+                                
+                                .resume-stats {
+                                    grid-template-columns: 1fr;
+                                }
+                                
+                                .highlights-grid {
+                                    grid-template-columns: 1fr;
+                                }
+                                
+                                .highlight-card {
+                                    flex-direction: column;
+                                    text-align: center;
+                                    align-items: center;
+                                }
+                                
+                                .contact-options {
+                                    flex-direction: column;
+                                    align-items: center;
+                                }
+                                
+                                .contact-link {
+                                    width: 200px;
+                                    justify-content: center;
+                                }
+                            }
+                        </style>
+                    </div>
+
+                    <!-- Entrevista Tab -->
+                    <div class="tab-content" id="entrevista">
+                        <div class="interview-content">
+                            <div style="text-align: center; margin-bottom: 2.5rem;">
+                                <h2>Agendamento de Entrevista</h2>
+                                <p style="max-width: 700px; margin: 1rem auto 0; color: var(--color-gray-light);">
+                                    Estou disponível para discutir oportunidades profissionais e projetos interessantes. Vamos conversar!
+                                </p>
+                            </div>
+                            
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
+                                <div style="background: var(--color-depth); padding: 1.5rem; border-radius: 8px; border-left: 3px solid var(--color-accent);">
+                                    <h4 style="margin-top: 0; color: var(--color-accent);">Disponibilidade</h4>
+                                    <ul style="margin: 0.5rem 0 0 0; padding: 0; list-style: none;">
+                                        <li style="margin-bottom: 0.75rem; display: flex; align-items: flex-start;">
+                                            <span style="display: inline-block; width: 24px; height: 24px; margin-right: 0.75rem; color: var(--color-accent);">
+                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                                </svg>
+                                            </span>
+                                            <div>
+                                                <strong>Segunda a Sexta</strong><br>
+                                                09:00 - 18:00
+                                            </div>
+                                        </li>
+                                        <li style="display: flex; align-items: flex-start;">
+                                            <span style="display: inline-block; width: 24px; height: 24px; margin-right: 0.75rem; color: var(--color-accent);">
+                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                                </svg>
+                                            </span>
+                                            <div>
+                                                <strong>Contato Direto</strong><br>
+                                                Disponível por telefone ou e-mail
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <div style="background: var(--color-depth); padding: 1.5rem; border-radius: 8px; border-left: 3px solid var(--color-accent);">
+                                    <h4 style="margin-top: 0; color: var(--color-accent);">Tipos de Entrevista</h4>
+                                    <ul style="margin: 0.5rem 0 0 0; padding: 0; list-style: none;">
+                                        <li style="margin-bottom: 0.75rem; display: flex; align-items: flex-start;">
+                                            <span style="display: inline-block; width: 24px; height: 24px; margin-right: 0.75rem; color: var(--color-accent);">
+                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <circle cx="12" cy="12" r="10"></circle>
+                                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                                </svg>
+                                            </span>
+                                            <div>
+                                                <strong>Online</strong><br>
+                                                Via Zoom, Google Meet ou Microsoft Teams
+                                            </div>
+                                        </li>
+                                        <li style="display: flex; align-items: flex-start;">
+                                            <span style="display: inline-block; width: 24px; height: 24px; margin-right: 0.75rem; color: var(--color-accent);">
+                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                                    <line x1="8" y1="7" x2="8" y2="7"></line>
+                                                    <line x1="12" y1="7" x2="12" y2="7"></line>
+                                                    <line x1="16" y1="7" x2="16" y2="7"></line>
+                                                    <line x1="8" y1="11" x2="8" y2="11"></line>
+                                                    <line x1="12" y1="11" x2="12" y2="11"></line>
+                                                    <line x1="16" y1="11" x2="16" y2="11"></line>
+                                                    <line x1="8" y1="15" x2="8" y2="15"></line>
+                                                    <line x1="12" y1="15" x2="12" y2="15"></line>
+                                                    <line x1="16" y1="15" x2="16" y2="15"></line>
+                                                </svg>
+                                            </span>
+                                            <div>
+                                                <strong>Presencial</strong><br>
+                                                Em local combinado previamente
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div style="text-align: center; background: var(--color-depth); padding: 2rem; border-radius: 8px; margin-top: 1.5rem;">
+                                <h3 style="margin-top: 0;">Agende uma Entrevista</h3>
+                                <p style="margin-bottom: 1.5rem; color: var(--color-gray-light);">
+                                    Estou disponível para conversar sobre oportunidades profissionais. Preencha o formulário de contato e retornarei o mais breve possível para agendarmos uma conversa.
+                                </p>
+                                <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;
+                                            ">
+                                    <a href="#contato" class="btn btn--primary" style="display: inline-flex; align-items: center; gap: 8px; padding: 0.75rem 2rem; font-weight: 600; text-decoration: none; border-radius: 4px; transition: all 0.3s ease; background-color: var(--color-accent); color: white; border: none; cursor: pointer;">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;">
+                                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                                        </svg>
+                                        Agendar Entrevista
+                                    </a>
+                                    <a href="#contato" class="btn btn--outline" style="display: inline-flex; align-items: center; gap: 8px; padding: 0.75rem 2rem; font-weight: 600; text-decoration: none; border-radius: 4px; transition: all 0.3s ease; background-color: transparent; color: var(--color-accent); border: 2px solid var(--color-accent);">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;">
+                                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                            <polyline points="22,6 12,13 2,6"></polyline>
+                                        </svg>
+                                        Enviar Mensagem
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Habilidades e Projetos Section -->
+        <section class="section hidden" id="projetos">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow">MEU MUNDO</span>
+                    <h2>Habilidades e Projetos</h2>
+                </div>
+                
+                <!-- Tabs Navigation -->
+                <div class="tabs-container">
+                    <div class="tabs-nav">
+                        <a href="habilidades.html" class="tab-btn" style="text-decoration: none;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/>
+                                <line x1="16" y1="8" x2="2" y2="22"/>
+                                <line x1="17.5" y1="15" x2="9" y2="15"/>
+                            </svg>
+                            Habilidades
+                        </a>
+                        <button class="tab-btn active" data-tab="tecnologias">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/>
+                                <line x1="16" y1="8" x2="2" y2="22"/>
+                                <line x1="17.5" y1="15" x2="9" y2="15"/>
+                            </svg>
+                            Tecnologias
+                        </button>
+                     <a href="projetos.html" class="tab-btn" style="text-decoration: none;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+    </svg>
+    Projetos
+</a>
+
+
+                        <a href="cursos.html" class="tab-btn" style="text-decoration: none;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                            </svg>
+                            Cursos
+                        </a>
+                        <span class="tab-indicator"></span>
+                    </div>
+                    
+                    <!-- Tabs Content -->
+                    <div class="tabs-content">
+                        <!-- Tecnologias Tab -->
+                        <div class="tab-panel active" id="tecnologias">
+                        
+                            <p class="skills-intro" style="margin-bottom: 2rem; color: var(--color-gray-light);">
+                            <div class="skills-grid">
+                                <div class="skill-card" data-skill-level="90">
+                                    <div class="skill-icon">
+                                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
+                                    </div>
+                                    <h4>Python</h4>
+                                    <div class="skill-level">
+                                        <div class="skill-progress"></div>
+                                    </div>
+                                    <span class="skill-percent">90%</span>
+                                </div>
+                                <div class="skill-card" data-skill-level="85">
+                                    <div class="skill-icon">
+                                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript">
+                                    </div>
+                                    <h4>JavaScript</h4>
+                                    <div class="skill-level">
+                                        <div class="skill-progress"></div>
+                                    </div>
+                                    <span class="skill-percent">85%</span>
+                                </div>
+                                <div class="skill-card" data-skill-level="80">
+                                    <div class="skill-icon">
+                                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5">
+                                    </div>
+                                    <h4>HTML5</h4>
+                                    <div class="skill-level">
+                                        <div class="skill-progress"></div>
+                                    </div>
+                                    <span class="skill-percent">80%</span>
+                                </div>
+                                <div class="skill-card" data-skill-level="75">
+                                    <div class="skill-icon">
+                                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3">
+                                    </div>
+                                    <h4>CSS3</h4>
+                                    <div class="skill-level">
+                                        <div class="skill-progress"></div>
+                                    </div>
+                                    <span class="skill-percent">75%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Projetos Tab -->
+                        <!--<div class="tab-panel" id="projetos">
+                            <h2>Projetossfff</h2>
+                            <div class="projetos-grid">-->
+                                <!-- Projeto Grafo -->
+                                <!-- <div class="projeto-card">
+                                    <div class="projeto-imagem">
+                                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Projeto Grafo">
+                                    </div>
+                                    <div class="projeto-conteudo">
+                                        <h3>Projeto Grafo</h3>
+                                        <p>Implementação de grafos em Python para estudo de algoritmos e estruturas de dados.</p>
+                                        <a href="https://github.com/DedicatedDevExpert/projeto_grafo" target="_blank" rel="noopener" class="btn btn-primary">Ver no GitHub</a>
+                                    </div>
+                                </div>
+
+                                 Reconhecimento por Voz 
+                               <!--<div class="projeto-card">
+                                    <div class="projeto-imagem">
+                                        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Reconhecimento por Voz">
+                                    </div>
+                                    <div class="projeto-conteudo">
+                                        <h3>Sistema com Reconhecimento por Voz</h3>
+                                        <p>Aplicação que utiliza reconhecimento de voz para interações automatizadas, explorando bibliotecas de IA.</p>
+                                        <a href="https://github.com/DedicatedDevExpert/sistema_com_reconhecimento_por_voz" target="_blank" rel="noopener" class="btn btn-primary">Ver no GitHub</a>
+                                    </div>
+                                </div> -->
+
+                                <!-- Sleeparlet AI -->
+                                <!-- <div class="projeto-card">
+                                    <div class="projeto-imagem">
+                                        <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Sleeparlet AI">
+                                    </div>
+                                    <div class="projeto-conteudo">
+                                        <h3>Sleeparlet AI com Deep Learning</h3>
+                                        <p>Projeto de inteligência artificial com redes neurais profundas, focado em aprendizado e experimentação prática.</p>
+                                        <a href="https://github.com/DedicatedDevExpert/sleeparlet-ai_com_DeepLearning" target="_blank" rel="noopener" class="btn btn-primary">Ver no GitHub</a>
+                                    </div>
+                                </div>
+ -->
+                                <!-- Driver Drowsiness AI -->
+                                <!-- <div class="projeto-card">
+                                    <div class="projeto-imagem">
+                                        <img src="https://images.unsplash.com/photo-1503376785-2ccf7692561e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Driver Drowsiness AI">
+                                    </div>
+                                    <div class="projeto-conteudo">
+                                        <h3>Driver Drowsiness AI</h3>
+                                        <p>Sistema de IA para detectar sonolência em motoristas, utilizando visão computacional e aprendizado de máquina.</p>
+                                        <a href="https://github.com/DedicatedDevExpert/Driver-Drowsiness-AI" target="_blank" rel="noopener" class="btn btn-primary">Ver no GitHub</a>
+                                    </div>
+                                </div> -->
+
+                                <!-- Meu Projeto Neo4j -->
+                                <!-- <div class="projeto-card">
+                                    <div class="projeto-imagem">
+                                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Neo4j">
+                                    </div>
+                                    <div class="projeto-conteudo">
+                                        <h3>Meu Projeto Neo4j</h3>
+                                        <p>Exploração de banco de dados orientado a grafos com Neo4j, aplicando conceitos de ciência de dados.</p>
+                                        <a href="https://github.com/DedicatedDevExpert/meu_projeto_n4j" target="_blank" rel="noopener" class="btn btn-primary">Ver no GitHub</a>
+                                    </div>
+                                </div> -->
+
+                                <!-- Cinegraph -->
+                                <!-- <div class="projeto-card">
+                                    <div class="projeto-imagem">
+                                        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Cinegraph">
+                                    </div>
+                                    <div class="projeto-conteudo">
+                                        <h3>Cinegraph</h3>
+                                        <p>Projeto voltado para cinema/filmes, integrando programação e análise de dados visuais.</p>
+                                        <a href="https://github.com/DedicatedDevExpert/Cinegraph-" target="_blank" rel="noopener" class="btn btn-primary">Ver no GitHub</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+                        
+                        <!-- Cursos Tab -->
+                       <!--  <div class="tab-panel" id="cursos">
+                            <h3>Cursos e Certificações</h3>
+                            <div class="courses-timeline">
+                                <div class="course-item">
+                                    <div class="course-dot"></div>
+                                    <div class="course-content">
+                                        <h4>Ciência de Dados - Curso Completo</h4>
+                                        <span class="course-institution">Data Science Academy</span>
+                                        <span class="course-date">2023</span>
+                                        <p>Curso abrangente sobre análise de dados, machine learning e visualização.</p>
+                                    </div>
+                                </div>
+                                <div class="course-item">
+                                    <div class="course-dot"></div>
+                                    <div class="course-content">
+                                        <h4>Desenvolvimento Web Moderno</h4>
+                                        <span class="course-institution">Udemy</span>
+                                        <span class="course-date">2022</span>
+                                        <p>HTML5, CSS3, JavaScript e frameworks modernos para desenvolvimento web.</p>
+                                    </div>
+                                </div>
+                                <div class="course-item">
+                                    <div class="course-dot"></div>
+                                    <div class="course-content">
+                                        <h4>Python para Análise de Dados</h4>
+                                        <span class="course-institution">Alura</span>
+                                        <span class="course-date">2021</span>
+                                        <p>Uso de Python, Pandas e NumPy para análise e manipulação de dados.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+      
+
+        <!-- Seção de Vídeo -->
+        <section class="section" id="video">
+            <div class="video-section">
+                <!-- PLACEHOLDER -->
+                <div class="video-content" id="videoPlaceholder">
+                    <div style="display: flex; flex-direction: column; align-items: center;">
+                        <h2 style="color: white; margin-bottom: 2rem;">Assista meu vídeo</h2>
+                        <p style="color: #ccc; margin-bottom: 1rem; font-style: italic;">
+                        <div class="video-button" id="playButton" aria-label="Reproduzir vídeo">
+                            <span>📱</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VÍDEO YOUTUBE -->
+                <div class="video-iframe" id="videoContainer">
+                    <div class="close-button" id="closeButton" aria-label="Fechar vídeo">✖</div>
+                    <iframe width="560" height="315" src="" title="Matrix Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+        <!--Video termina aqui -->
+        <!-- Blogue Section -->
+        <section class="section hidden" id="blogue">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow">BLOG</span>
+                    <h2>Artigos recentes</h2>
+                </div>
+                <div class="blog-grid">
+                    <a href="articles/novidades-front-end-2025.html" class="blog-link">
+                        <article class="blog-card">
+                            <div class="blog-image">
+                                <img src="https://images.pexels.com/photos/1181467/pexels-photo-1181467.jpeg?auto=compress&cs=tinysrgb&w=600&h=300&fit=crop" alt="Tendências de Design" />
+                            </div>
+                            <div class="blog-content">
+                                <span class="blog-date">15 Jan 2025</span>
+                                <h3>Tendências de Design para 2025</h3>
+                                <p>Descubra as principais tendências que dominarão o design digital neste ano.</p>
+                            </div>
+                        </article>
+                    </a>
+                    <a href="articles/performance-web-2025.html" class="blog-link">
+                        <article class="blog-card">
+                            <div class="blog-image">
+                                <img src="https://images.pexels.com/photos/1181271/pexels-photo-1181271.jpeg?auto=compress&cs=tinysrgb&w=600&h=300&fit=crop" alt="Performance Web" />
+                            </div>
+                            <div class="blog-content">
+                                <span class="blog-date">10 Jan 2025</span>
+                                <h3>Otimização de Performance</h3>
+                                <p>Técnicas avançadas para melhorar a velocidade do seu website.</p>
+                            </div>
+                        </article>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contato Section -->
+        <section class="section hidden" id="contato">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow">CONTATO</span>
+                    <h2>Entre em contato comigo</h2>
+                </div>
+                <div class="contact-grid">
+                    <!-- Contact Info Card -->
+                    <div class="contact-info">
+                        <div class="contact-image">
+                            <img src="https://images.pexels.com/photos/5667048/pexels-photo-5667048.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Contato" />
+                        </div>
+                        <div class="contact-person">
+                            <h3>Marcos</h3>
+                            <p class="contact-role">Desenvolvedor</p>
+                            <p class="contact-description">
+                                Estou disponível para trabalho freelance. Conecte-se comigo e ligue para minha conta.
+                            </p>
+                            <div class="contact-details">
+                                <p><strong>Telefone:</strong> +55 64 99660-7188</p>
+                                <p><strong>Email:</strong> marcos@devdatascience.com</p>
+                            </div>
+                            <div class="social-links">
+                                <span class="social-title">ENCONTRE COMIGO</span>
+                                <div class="social-icons">
+                                    <a href="#" aria-label="Facebook">
+                                        <svg viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                                        </svg>
+                                    </a>
+                                    <a href="#" aria-label="LinkedIn">
+                                        <svg viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                                        </svg>
+                                    </a>
+                                    <a href="#" aria-label="Instagram">
+                                        <svg viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 1.5c-2.67 0-2.986.01-4.04.059-.976.045-1.505.207-1.857.344-.466.182-.8.398-1.15.748-.35.35-.566.684-.748 1.15-.137.352-.3.88-.344 1.857-.048 1.055-.059 1.37-.059 4.04 0 2.67.01 2.986.059 4.04.045.977.207 1.505.344 1.858.182.466.399.8.748 1.15.35.35.684.566 1.15.748.352.137.88.3 1.857.344 1.054.048 1.37.059 4.04.059 2.67 0 2.986-.01 4.04-.059.977-.044 1.505-.207 1.858-.344.466-.182.8-.399 1.15-.748.35-.35.566-.684.748-1.15.137-.352.3-.88.344-1.857.048-1.055.059-1.37.059-4.04 0-2.67-.01-2.986-.059-4.04-.045-.977-.207-1.505-.344-1.858a3.11 3.11 0 0 0-.748-1.15 3.11 3.11 0 0 0-1.15-.748c-.353-.137-.88-.3-1.857-.344-1.054-.048-1.37-.059-4.04-.059zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="contact-form-section">
+                    <form id="contactForm" class="contact-form" action="contact.php" method="POST">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nome">SEU NOME</label>
+                                <input type="text" id="nome" name="nome" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="telefone">NÚMERO DE TELEFONE</label>
+                                <input type="tel" id="telefone" name="telefone">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">EMAIL</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="assunto">ASSUNTO</label>
+                            <input type="text" id="assunto" name="assunto">
+                        </div>
+                        <div class="form-group">
+                            <label for="mensagem">SUA MENSAGEM</label>
+                            <textarea id="mensagem" name="mensagem" rows="6"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn--primary form-submit">
+                            ENVIAR MENSAGEM
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="7" y1="17" x2="17" y2="7"/>
+                                <polyline points="7,7 17,7 17,17"/>
+                            </svg>
+                        </button>
+                        <div id="form-message" class="form-message" style="display: none; margin-top: 20px; padding: 10px; border-radius: 4px; text-align: center;"></div>
+                    </form>
+                    <script>
+                    document.getElementById('contactForm').addEventListener('submit', async function(e) {
+                        e.preventDefault();
+                        
+                        const form = e.target;
+                        const formData = new FormData(form);
+                        const messageDiv = document.getElementById('form-message');
+                        const submitBtn = form.querySelector('button[type="submit"]');
+                        
+                        // Disable submit button to prevent multiple submissions
+                        submitBtn.disabled = true;
+                        submitBtn.innerHTML = 'ENVIANDO...';
+                        
+                        try {
+                            const response = await fetch(form.action, {
+                                method: 'POST',
+                                body: formData
+                            });
+                            
+                            // First, get the response as text to debug
+                            const responseText = await response.text();
+                            console.log('Raw response:', responseText);
+                            
+                            // Try to parse as JSON
+                            let data;
+                            try {
+                                data = JSON.parse(responseText);
+                            } catch (e) {
+                                console.error('Failed to parse JSON:', e);
+                                throw new Error('Resposta inválida do servidor');
+                            }
+                            
+                            if (data && data.success) {
+                                messageDiv.style.display = 'block';
+                                messageDiv.style.backgroundColor = '#d4edda';
+                                messageDiv.style.color = '#155724';
+                                messageDiv.textContent = data.message || 'Mensagem enviada com sucesso!';
+                                form.reset();
+                            } else {
+                                throw new Error(data.message || 'Erro ao enviar a mensagem');
+                            }
+                        } catch (error) {
+                            console.error('Form submission error:', error);
+                            messageDiv.style.display = 'block';
+                            messageDiv.style.backgroundColor = '#f8d7da';
+                            messageDiv.style.color = '#721c24';
+                            messageDiv.textContent = error.message || 'Ocorreu um erro ao enviar a mensagem. Por favor, tente novamente.';
+                        } finally {
+                            // Re-enable submit button
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = 'ENVIAR MENSAGEM <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7,7 17,7 17,17"/></svg>';
+                        }
+                    });
+                    </script>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    
+  <div id="scrollToTop">
+    <div class="inner-circle">
+      <div class="ring-loader"></div>
+      <span class="arrow">↓</span>
+    </div>
+  </div>
+  <style></style>
+
+
+    <!-- Scroll to Top Button -->
+   <!--  <button class="scroll-top" id="scrollTop" aria-label="Voltar ao topo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18,15 12,9 6,15"/>
+        </svg>
+    </button> -->
+
+
+
+     <script>
+    const scrollBtn = document.getElementById("scrollToTop");
+    const ringLoader = document.querySelector(".ring-loader");
+    const arrow = document.querySelector(".arrow");
+
+    let currentDirection = "down";
+
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
+      const winHeight = window.innerHeight;
+      const scrollPercent = scrollTop / (docHeight - winHeight);
+      const angle = scrollPercent * 360;
+
+      // Atualiza o anel de loading
+      ringLoader.style.background = `conic-gradient(var(--color-accent) ${angle}deg, transparent ${angle}deg)`;
+
+      // Muda a seta apenas no topo ou no fundo
+      const atTop = scrollTop === 0;
+      const atBottom = Math.ceil(scrollTop + winHeight) >= docHeight;
+
+      if (atTop && currentDirection !== "down") {
+        arrow.textContent = "↓";
+        currentDirection = "down";
+      } else if (atBottom && currentDirection !== "up") {
+        arrow.textContent = "↑";
+        currentDirection = "up";
+      }
+    });
+
+    scrollBtn.addEventListener("click", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
+
+      if (currentDirection === "down") {
+        window.scrollTo({ top: docHeight, behavior: "smooth" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+  </script>
+
+
+
+
+
+
+    <script src="script.js"></script>
+    <script src="js/smooth-scroll-polyfill.js"></script>
+    <script src="js/tabs.js"></script>
+    <script src="js/animation.js"></script>
+    <script>
+    // ===== CONFIGURAÇÃO DO VÍDEO - ALTERE APENAS AQUI =====
+    const VIDEO_ID = 'STAnx3UBuxo'; // Tom e Jerry
+    // ======================================================
+
+    const playButton = document.getElementById("playButton");
+    const placeholder = document.getElementById("videoPlaceholder");
+    const video = document.getElementById("videoContainer");
+    const closeButton = document.getElementById("closeButton");
+    const iframe = video.querySelector("iframe");
+
+    playButton.addEventListener("click", () => {
+        placeholder.style.display = "none";
+        video.style.display = "block";
+        iframe.src = `https://www.youtube.com/embed/${VIDEO_ID}?autoplay=1`;
+    });
+
+    closeButton.addEventListener("click", () => {
+        video.style.display = "none";
+        placeholder.style.display = "flex";
+        iframe.src = "";
+    });
+    </script>
+    <script src="contact-hostigator.js"></script>
+    <script src="/blog.js"></script>
+
+</body>
+
+
+
+
+</html>

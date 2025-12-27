@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pensando em arquitetura • Blog</title>
+  <meta name="description" content="Reflexões práticas sobre decisões de arquitetura e seus trade-offs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../blog.css" />
+</head>
+<body>
+  <header class="blog-header" role="banner">
+    <div class="container blog-header__inner">
+      <a class="blog-logo" href="../index.html" aria-label="Voltar para a Home">
+        <span class="logo-mark" aria-hidden="true">MR</span>
+        <span class="logo-text">Marcos Roberto</span>
+      </a>
+      <button id="blogMenuBtn" class="blog-menu-btn" aria-expanded="false" aria-controls="blogNav" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="blogNav" class="blog-nav" role="navigation">
+        <ul>
+          <li><a href="../index.html">Início</a></li>
+          <li><a href="../blog.html?cat=noticias">Notícias</a></li>
+          <li><a href="../blog.html?cat=reviews">Reviews</a></li>
+          <li><a href="../blog.html?cat=livros">Livros</a></li>
+          <li><a href="../blog.html?cat=outros">Outros</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-main" role="main">
+    <header class="article-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="breadcrumb">
+          <a href="../blog.html">Blog</a>
+          <span aria-hidden="true">/</span>
+          <a href="../blog.html?cat=outros">Outros</a>
+        </nav>
+        <h1 class="article-title">Pensando em arquitetura</h1>
+        <div class="article-meta">
+          <time datetime="2025-05-20">20 mai 2025</time>
+          <span class="dot" aria-hidden="true">•</span>
+          <span>Leitura: 6 min</span>
+        </div>
+        <figure class="article-cover">
+          <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?q=80&w=1600&auto=format&fit=crop" alt="Estrutura arquitetônica" />
+        </figure>
+      </div>
+    </header>
+
+    <div class="container article-body">
+      <article class="prose" role="article">
+        <p>Arquitetura é sobre alinhar decisões técnicas aos objetivos do produto. Não existe solução perfeita; há contextos e trade-offs.</p>
+        <h2>Princípios</h2>
+        <ul>
+          <li>Clareza de limites e contratos.</li>
+          <li>Observabilidade desde o início.</li>
+          <li>Evolução orientada a métricas de negócio.</li>
+        </ul>
+        <p>Comece simples, otimize quando doer e registre decisões. O desenho que vive é o que é operado todos os dias.</p>
+      </article>
+
+      <!-- Ações do artigo: Curtir -->
+      <section class="article-actions" aria-label="Ações do artigo">
+        <button
+          id="likeBtn"
+          class="like-btn"
+          type="button"
+          aria-pressed="false"
+          data-post-id="pensando-em-arquitetura"
+        >
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L4.22 13 12 20.78l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span>Curtir</span>
+          <span id="likeCount" aria-live="polite">0</span>
+        </button>
+      </section>
+
+      <!-- Comentários -->
+      <section class="comments" aria-labelledby="commentsTitle">
+        <h2 id="commentsTitle">Comentários</h2>
+        <form id="commentForm" class="comment-form" novalidate>
+          <div class="row">
+            <input type="text" id="cName" name="name" placeholder="Seu nome" required />
+            <input type="email" id="cEmail" name="email" placeholder="Seu e-mail (opcional)" />
+          </div>
+          <textarea id="cText" name="text" placeholder="Escreva seu comentário" required></textarea>
+          <div class="error" id="commentError" role="alert" aria-live="polite"></div>
+          <button type="submit" class="btn btn--primary">Publicar comentário</button>
+        </form>
+        <ol id="commentList" class="comment-list"></ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="blog-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="#">Política de Privacidade</a>
+        <a href="#">Termos de Uso</a>
+        <a href="../index.html#contato">Contato</a>
+      </div>
+      <div class="footer-copy">© <span id="ano"></span> Marcos Roberto. Todos os direitos reservados.</div>
+      <div class="footer-social">
+        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="social-icon">IG</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-icon">IN</a>
+        <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub" class="social-icon">GH</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/blog.js"></script>
+</body>
+</html>
